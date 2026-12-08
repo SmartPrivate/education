@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目8 托幼衔接与适应支持｜可编辑网页版</title>
+<style>
+:root{
+  --blue:#0B5CAB;--blue2:#1F7BD6;--blue3:#EAF4FF;--ink:#183454;--muted:#5B7188;
+  --line:#D8E6F3;--paper:#fff;--bg:#EDF3F8;--green:#2E9E6B;--orange:#C97A1A;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{
+  margin:0;color:var(--ink);background:radial-gradient(900px 500px at 10% -8%,rgba(31,123,214,.12),transparent 62%),var(--bg);
+  font-family:"Source Han Serif SC","Noto Serif SC","Songti SC",SimSun,serif;
+  -webkit-font-smoothing:antialiased;
+}
+.topbar{
+  position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:11px 24px;background:rgba(255,255,255,.94);border-bottom:1px solid #DCE9F5;backdrop-filter:blur(12px);
+}
+.brand{display:flex;align-items:center;gap:9px;font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:13.5px;font-weight:700}
+.brand small{margin-left:2px;color:var(--muted);font-size:10.5px;font-weight:400}
+.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:linear-gradient(180deg,#2B8BE8,#0B5CAB);color:#fff;font-size:11px;font-weight:700}
+.top-actions{display:flex;align-items:center;gap:8px}
+.top-actions button{
+  border:1px solid #C9DFF2;border-radius:7px;background:#fff;color:#2C6EA8;
+  font-family:"Microsoft YaHei",sans-serif;font-size:12px;line-height:1;padding:8px 11px;cursor:pointer;
+}
+.top-actions button:hover{background:#F2F8FF;border-color:#8DBFE9}
+.top-actions button:focus-visible{outline:3px solid rgba(31,123,214,.25);outline-offset:2px}
+#edit-hint{
+  display:none;padding:8px 24px;background:#FFF8EC;border-bottom:1px solid #E8D3AC;color:#7A5622;
+  font-family:"Microsoft YaHei",sans-serif;font-size:12px;line-height:1.6;
+}
+body.editing #edit-hint{display:block}
+body.editing #book{outline:2px dashed #8DBFE9;outline-offset:10px}
+.book-wrap{max-width:980px;margin:26px auto 60px;padding:0 18px}
+#book{background:#fff;border-radius:8px;box-shadow:0 22px 60px rgba(13,48,84,.14);padding:0 0 44px;overflow:clip}
+.hero{padding:46px 50px 38px;background:linear-gradient(135deg,#0A4E91,#0B5CAB 55%,#1F7BD6);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-80px;top:-100px;width:320px;height:320px;border:1px solid rgba(255,255,255,.16);border-radius:50%}
+.hero-kicker{position:relative;z-index:1;font-family:"Microsoft YaHei",sans-serif;font-size:12px;letter-spacing:.12em;color:rgba(255,255,255,.75)}
+.hero h1{position:relative;z-index:1;margin:12px 0 8px;font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:clamp(30px,5vw,44px);line-height:1.2;letter-spacing:.02em}
+.hero-sub{position:relative;z-index:1;margin:0;font-size:15px;color:rgba(255,255,255,.78)}
+.hero-meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.hero-meta span{padding:5px 9px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(255,255,255,.1);font-family:"Microsoft YaHei",sans-serif;font-size:11px;color:rgba(255,255,255,.9)}
+.toc{display:flex;flex-wrap:wrap;gap:6px;padding:15px 34px;background:#F7FBFF;border-bottom:1px solid var(--line)}
+.toc a{padding:5px 9px;border:1px solid #D6E6F5;border-radius:999px;background:#fff;color:#2C6EA8;text-decoration:none;font-family:"Microsoft YaHei",sans-serif;font-size:11px}
+.toc a:hover{background:#EAF4FF;border-color:#9CC7E8}
+section{padding:0 50px}
+.section-title{display:flex;align-items:center;gap:10px;margin:34px 0 14px;padding-left:12px;border-left:4px solid var(--blue2);font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:21px;line-height:1.4}
+.section-title span{display:inline-flex;align-items:center;justify-content:center;min-width:31px;height:25px;border-radius:5px;background:#EAF4FF;color:var(--blue);font-size:11px;letter-spacing:.04em}
+.sub-title{margin:24px 0 9px;font-family:"Microsoft YaHei",sans-serif;font-size:15px;line-height:1.5;color:#244C73}
+.section-lead{margin-top:-4px;color:#52708C;font-family:"Microsoft YaHei",sans-serif;font-size:13px}
+p{margin:0 0 12px;font-size:16px;line-height:1.95;text-align:justify;text-justify:inter-ideograph}
+.lead{font-size:16px}
+.bullets{margin:4px 0 14px;padding-left:1.35em}
+.bullets li{margin:0 0 7px;font-size:15px;line-height:1.85}
+.label{color:var(--blue);font-family:"Microsoft YaHei",sans-serif;font-size:13.5px}
+.task{margin:28px 0 34px;padding-top:2px}
+.task-head{display:flex;align-items:baseline;gap:10px;padding:11px 16px;border-radius:3px;background:#0B5CAB;color:#fff}
+.task-head span{font-family:"Microsoft YaHei",sans-serif;font-size:11px;color:#BFE0FF;letter-spacing:.02em}
+.task-head h3{margin:0;font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:18px;line-height:1.4}
+.minor-title{margin:20px 0 8px;padding:7px 10px;border-left:4px solid var(--blue2);background:#EAF4FF;font-family:"Microsoft YaHei",sans-serif;font-size:13.5px;color:#1F4A70}
+.theory{margin:15px 0 16px;padding:13px 15px;border-left:4px solid #D8C9A8;border-radius:0 6px 6px 0;background:#FAF7F0}
+.theory-title{font-family:"Microsoft YaHei",sans-serif;font-size:12.5px;font-weight:700;color:#8A6D3B;margin-bottom:4px}
+.theory p{margin:0;font-size:13.8px;line-height:1.85;color:#4F4638}
+.table-wrap{width:100%;overflow-x:auto;margin:8px 0 14px;border:1px solid var(--line);border-radius:5px}
+table{width:100%;border-collapse:collapse;font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:13px;line-height:1.65;background:#fff}
+th{padding:9px 10px;background:#1F7BD6;color:#fff;font-weight:700;text-align:left;border-right:1px solid rgba(255,255,255,.22)}
+td{padding:9px 10px;border-top:1px solid #E1EDF7;border-right:1px solid #EDF4FA;vertical-align:top}
+tbody tr:nth-child(even){background:#F7FBFF}
+td.blank{background:#FBFDFF}
+.table-wrap th:last-child,.table-wrap td:last-child{border-right:0}
+.project-table td:first-child,.step-table td:first-child,.tool-table td:first-child,.eval-table td:first-child{font-weight:700;color:#244C73}
+.project-table td:first-child{white-space:nowrap}
+.tool-table th:first-child,.tool-table td:first-child{white-space:nowrap}
+.eval-table{font-size:12.5px;table-layout:fixed}
+.eval-table th:nth-child(1),.eval-table td:nth-child(1){width:14%}
+.eval-table th:nth-child(2),.eval-table td:nth-child(2){width:54%}
+.eval-table th:nth-child(n+3),.eval-table td:nth-child(n+3){width:8%;text-align:center;padding-left:3px;padding-right:3px}
+.record-table td{height:42px}
+.record-table th{text-align:center}
+.record-table td{border-right:1px solid #DCE9F5}
+.ability{margin:8px 0 0;text-align:center}
+.ability img{display:block;width:100%;height:auto;border:1px solid #DCE9F5;border-radius:4px;background:#fff}
+.ability figcaption{margin-top:7px;color:var(--muted);font-family:"Microsoft YaHei",sans-serif;font-size:11px}
+.objectives{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:12px}
+.objective{padding-top:9px;border-top:3px solid #9CC7E8}
+.objective h3{margin:0 0 7px;font-family:"Microsoft YaHei",sans-serif;font-size:14px;color:#244C73}
+.objective ul{margin:0;padding-left:1.1em}
+.objective li{margin:0 0 7px;font-size:14px;line-height:1.8}
+.case-section{
+  margin:24px 0 10px;padding:18px 20px 20px;
+  border:1px solid #CBE5D8;border-radius:9px;background:#F3FAF6;
+}
+.case-head{
+  margin:-2px 0 15px;padding:15px 17px;border-radius:7px;
+  background:linear-gradient(135deg,#2F6B57,#3F8A72);color:#fff;
+}
+.case-kicker{
+  margin-bottom:4px;color:#DDF2E8;font-family:"Microsoft YaHei",sans-serif;
+  font-size:10.5px;font-weight:700;letter-spacing:.12em;
+}
+.case-head h2{
+  margin:0;padding:0;border:0;color:#fff;
+  font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+  font-size:19px;line-height:1.45;
+}
+@media (max-width:900px){
+  .case-section{padding:14px 14px 16px}
+  .case-head{padding:13px 14px}
+  .case-head h2{font-size:17px}
+}
+.callout{margin:15px 0 16px;padding:13px 16px;border-left:4px solid #1F7BD6;border-radius:0 6px 6px 0;background:#F2F8FF}
+.callout.warm{border-left-color:#E0B36A;background:#FFF8EC}
+.callout.cool{border-left-color:#1F7BD6;background:#F2F8FF}
+.callout-title{margin-bottom:5px;font-family:"Microsoft YaHei",sans-serif;font-size:13px;font-weight:700;color:#2C6EA8}
+.callout.warm .callout-title{color:#8A5A18}
+.callout p{margin:0 0 7px;font-size:13.8px;line-height:1.85}
+.callout p:last-child{margin-bottom:0}
+.callout ul{margin:0;padding-left:1.3em}
+.callout li{margin:0 0 5px;font-size:13.8px;line-height:1.8}
+.player-wrap{display:flex;justify-content:center;margin:16px 0 8px}
+.player{width:min(700px,100%);background:#0B1F33;border:1px solid #1E3A5F;border-radius:13px;padding:0;overflow:hidden;box-shadow:0 18px 45px rgba(13,48,84,.2)}
+.player-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 13px;background:#0B1F33;color:#DCEAF7;font-family:"Microsoft YaHei",sans-serif;font-size:11px;border-bottom:1px solid #1E3A5F}
+.dots{display:flex;gap:5px}
+.dots i{display:block;width:7px;height:7px;border-radius:50%;background:#FF5F56}
+.dots i:nth-child(2){background:#FFBD2E}.dots i:nth-child(3){background:#27C93F}
+.cam{width:5px;height:5px;border-radius:50%;background:#55708A}
+.player-screen{background:#000;line-height:0}
+.player-screen video{display:block;width:100%;height:auto;background:#000}
+.player-foot{display:flex;justify-content:space-between;padding:6px 13px;background:#0B1F33;color:#A7C0D8;font-family:"Microsoft YaHei",sans-serif;font-size:10.5px}
+.video-caption{margin:0 0 12px;text-align:center;color:var(--muted);font-family:"Microsoft YaHei",sans-serif;font-size:11.5px}
+.note-text{color:var(--muted);font-family:"Microsoft YaHei",sans-serif;font-size:12px}
+.quiz-item{margin:14px 0 18px}
+.quiz-item p{margin:0 0 7px;font-size:15px;line-height:1.8}
+.quiz-options{display:grid;gap:6px;margin:8px 0 0}
+.quiz-option{
+  width:100%;text-align:left;border:1px solid #D9E7F4;border-radius:7px;background:#fff;
+  color:#3E5A74;font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+  font-size:13.5px;line-height:1.6;padding:8px 10px;cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.quiz-option:hover{background:#F2F8FF;border-color:#9CC7E8}
+.quiz-option:focus-visible{outline:3px solid rgba(31,123,214,.25);outline-offset:2px}
+.quiz-option.selected{background:#EAF4FF;border-color:#8DBFE9;color:#1F4A70}
+.quiz-option.correct{background:#EAF7F0;border-color:#2E9E6B;color:#236B4E;font-weight:700}
+.quiz-option.wrong{background:#FFF0F0;border-color:#D96B6B;color:#9B2C2C}
+.quiz-option:disabled{cursor:default;opacity:.92}
+.quiz-actions{min-height:2px;margin-top:7px}
+.quiz-submit{
+  border:1px solid #8DBFE9;border-radius:7px;background:#EAF4FF;color:#12528E;
+  font-family:"Microsoft YaHei",sans-serif;font-size:12px;font-weight:700;
+  line-height:1;padding:8px 12px;cursor:pointer;
+}
+.quiz-submit:hover{background:#DCEBFB}
+.quiz-submit:focus-visible{outline:3px solid rgba(31,123,214,.25);outline-offset:2px}
+.quiz-feedback{
+  display:none;margin:9px 0 0;padding:9px 11px;border-left:3px solid #E0B36A;
+  border-radius:0 6px 6px 0;background:#FFF8EC;color:#6B5325;
+  font-family:"Microsoft YaHei",sans-serif;font-size:12.5px;line-height:1.75;
+}
+.quiz-feedback.show{display:block}
+.quiz-feedback.correct{border-left-color:#2E9E6B;background:#F1F8F4;color:#2F5B48}
+.quiz-note{
+  margin:0 0 10px;color:#607A90;font-family:"Microsoft YaHei",sans-serif;
+  font-size:12px;line-height:1.6;
+}
+.note-bubble{
+  position:relative;top:-.42em;display:inline-flex;align-items:center;justify-content:center;
+  width:17px;height:17px;margin:0 2px 0 3px;padding:0;border:0;border-radius:5px;
+  background:linear-gradient(180deg,#2B8BE8,#0B5CAB);color:#fff;
+  font-family:"Microsoft YaHei",sans-serif;font-size:11px;font-weight:700;line-height:1;
+  cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 2px 6px rgba(11,92,171,.24);
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
+}
+.note-bubble:hover{transform:translateY(-2px) scale(1.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 5px 12px rgba(11,92,171,.3)}
+.note-bubble:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(31,123,214,.28),0 5px 12px rgba(11,92,171,.28)}
+.note-bubble[aria-expanded="true"]{background:#083F78}
+.note-card{position:fixed;z-index:100;width:min(340px,calc(100vw - 28px));max-height:calc(100vh - 92px);overflow:auto;padding:16px 18px 15px;border:1px solid #C9DFF2;border-radius:12px;background:#fff;box-shadow:0 20px 55px rgba(13,48,84,.2);opacity:0;transform:translateY(7px) scale(.985);pointer-events:none;transition:opacity .15s ease,transform .15s ease}
+.note-card.open{opacity:1;transform:none;pointer-events:auto}
+.note-kicker{margin:0 0 5px;font-family:"Microsoft YaHei",sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;color:#5E8DB7}
+.note-title{margin:0 0 6px;padding-right:22px;font-family:"Microsoft YaHei",sans-serif;font-size:15px;line-height:1.5;font-weight:700;color:var(--ink)}
+.note-body{margin:0;font-size:13.5px;line-height:1.75;color:#3D556E;text-align:left}
+.note-tag{display:inline-block;margin-top:10px;padding:3px 7px;border-radius:4px;background:#EEF6FE;color:#2C6EA8;font-family:"Microsoft YaHei",sans-serif;font-size:10.5px;line-height:1.4}
+.note-close{position:absolute;top:7px;right:7px;width:24px;height:24px;border:0;border-radius:5px;background:transparent;color:#7B93A9;font-family:"Microsoft YaHei",sans-serif;font-size:16px;line-height:1;cursor:pointer}
+.note-close:hover{background:#F0F6FC;color:var(--blue)}
+.note-close:focus-visible{outline:2px solid rgba(31,123,214,.3);outline-offset:1px}
+.note-arrow{position:absolute;width:12px;height:12px;background:#fff;border-right:1px solid #C9DFF2;border-bottom:1px solid #C9DFF2;transform:rotate(45deg);pointer-events:none}
+.ai-backdrop{position:fixed;inset:0;z-index:77;background:rgba(5,18,32,.38);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
+body.ai-open .ai-backdrop{opacity:1;visibility:visible}
+.ai-panel{position:fixed;top:57px;right:0;bottom:0;z-index:80;width:360px;display:flex;flex-direction:column;background:#F7FBFF;border-left:1px solid #CFE2F3;box-shadow:-18px 0 50px rgba(13,48,84,.16);transform:translateX(104%);visibility:hidden;transition:transform .22s ease,visibility .22s ease}
+body.ai-open .ai-panel{transform:none;visibility:visible}
+.ai-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 11px;border-bottom:1px solid #DCE9F5;background:#fff}
+.ai-title{display:flex;align-items:center;gap:10px;min-width:0}
+.ai-orb{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:linear-gradient(180deg,#2B8BE8,#0B5CAB);color:#fff;font-family:"Microsoft YaHei",sans-serif;font-size:11px;font-weight:700;box-shadow:0 3px 8px rgba(11,92,171,.24)}
+.ai-title strong{display:block;font-family:"Microsoft YaHei",sans-serif;font-size:13.5px;line-height:1.35;color:var(--ink)}
+.ai-title small{display:block;margin-top:2px;color:#6B8CA8;font-family:"Microsoft YaHei",sans-serif;font-size:10.5px;line-height:1.4}
+.ai-close{width:28px;height:28px;border:0;border-radius:6px;background:transparent;color:#6B8CA8;font-family:"Microsoft YaHei",sans-serif;font-size:18px;line-height:1;cursor:pointer}
+.ai-close:hover{background:#EEF6FE;color:var(--blue)}
+.ai-close:focus-visible{outline:2px solid rgba(31,123,214,.3);outline-offset:1px}
+.ai-context{margin:10px 14px 0;padding:7px 9px;border:1px solid #DCE9F5;border-radius:6px;background:#F2F8FF;color:#5B7188;font-family:"Microsoft YaHei",sans-serif;font-size:10.5px;line-height:1.5}
+.ai-context b{color:#2C6EA8}
+.ai-log{flex:1;min-height:0;overflow-y:auto;padding:12px 14px 2px;scroll-behavior:smooth}
+.msg{display:flex;align-items:flex-start;gap:7px;margin:0 0 11px}
+.msg.user{justify-content:flex-end}
+.avatar{flex:0 0 auto;width:23px;height:23px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:#EAF4FF;color:var(--blue);font-family:"Microsoft YaHei",sans-serif;font-size:9px;font-weight:700}
+.chat-bubble{max-width:82%;padding:8px 10px;border-radius:11px;font-size:12.5px;line-height:1.7;color:var(--ink)}
+.msg.bot .chat-bubble{background:#fff;border:1px solid #DCE9F5;border-top-left-radius:3px}
+.msg.user .chat-bubble{background:var(--blue);color:#fff;border-top-right-radius:3px}
+.msg.typing .chat-bubble{color:#6B8CA8}
+.ai-quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}
+.ai-quick button{border:1px solid #C9DFF2;border-radius:999px;background:#fff;color:#2C6EA8;font-family:"Microsoft YaHei",sans-serif;font-size:10.5px;line-height:1.35;padding:5px 8px;cursor:pointer}
+.ai-quick button:hover{background:#EEF6FE;border-color:#9CC7E8}
+.ai-quick button:focus-visible{outline:2px solid rgba(31,123,214,.28);outline-offset:2px}
+.ai-form{display:flex;gap:7px;padding:9px 12px;border-top:1px solid #DCE9F5;background:#fff}
+.ai-form input{flex:1;min-width:0;border:1px solid #C9DFF2;border-radius:8px;background:#FBFDFF;color:var(--ink);font-family:"Microsoft YaHei",sans-serif;font-size:12.5px;line-height:1.4;padding:9px 10px}
+.ai-form input:focus{outline:2px solid rgba(31,123,214,.26);border-color:#8DBFE9}
+.ai-form button{border:0;border-radius:8px;background:var(--blue);color:#fff;font-family:"Microsoft YaHei",sans-serif;font-size:12px;font-weight:700;line-height:1;padding:0 13px;cursor:pointer}
+.ai-form button:hover{background:#084C8E}
+.ai-form button:focus-visible{outline:3px solid rgba(31,123,214,.3);outline-offset:2px}
+.ai-foot{padding:0 14px 10px;background:#fff;color:#7B93A9;font-family:"Microsoft YaHei",sans-serif;font-size:9.5px;line-height:1.5}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (min-width:1280px){
+  body.ai-open .book-wrap{width:calc(100vw - 408px);max-width:940px;margin-left:auto;margin-right:384px}
+  body.ai-open #book{width:100%;max-width:none;margin:0}
+  body.ai-open .ai-backdrop{display:none;opacity:0;visibility:hidden}
+}
+@media (max-width:1279px){
+  .ai-panel{top:0;width:min(92vw,380px)}
+  body.ai-open{overflow:hidden}
+}
+@media (max-width:900px){
+  .book-wrap{padding:0 10px;margin-top:14px}
+  .hero{padding:32px 24px 28px}
+  section{padding:0 24px}
+  .toc{padding:12px 20px}
+  .objectives{grid-template-columns:1fr}
+  p{font-size:15px;line-height:1.9}
+  .topbar{padding:10px 14px}
+  .brand small{display:none}
+  .top-actions button{padding:7px 8px;font-size:11px}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.toc,#edit-hint,.ai-panel,.ai-backdrop,.note-card,.note-bubble{display:none!important}
+  .book-wrap{max-width:none;margin:0;padding:0}
+  #book{box-shadow:none;border-radius:0}
+  .task{break-inside:avoid}
+  .task-head{background:#0B5CAB!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ---------- digital empowerment box (teal, paired with the green case box) ---------- */
+.feature-section{margin:24px 0 10px;padding:18px 20px 20px;border:1px solid #CFE3E8;border-radius:9px;background:#F3FAFB}
+.feature-head{margin:-2px 0 15px;padding:15px 17px;border-radius:7px;background:linear-gradient(135deg,#1F6F7A,#2E8B8B);color:#fff}
+.feature-kicker{margin-bottom:4px;color:#DDF3F5;font-family:"Microsoft YaHei",sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.12em}
+.feature-head h2{margin:0;padding:0;border:0;color:#fff;font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:19px;line-height:1.45}
+.feature-section--plain{background:#EFF9FA;border-color:#A9D3D8}
+.feature-section--plain > .section-title{margin-top:0;border-left-color:#2E8B8B;color:#1F5F68}
+.feature-section--plain > .section-title span{background:#DDF3F5;color:#1F6F7A}
+@media (max-width:900px){.feature-section{padding:14px 14px 16px}.feature-head{padding:13px 14px}.feature-head h2{font-size:17px}}
+
+/* ---------- embedded digital archive & simulation ---------- */
+.digital-practice{margin:22px 0 8px;border:1px solid #CFE3F5;border-radius:14px;background:linear-gradient(180deg,#F7FBFF,#fff 180px);overflow:hidden;box-shadow:0 16px 38px rgba(13,48,84,.09)}
+.dp-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding:20px 22px 17px;background:linear-gradient(135deg,#0A4E91,#0B5CAB 58%,#1F6F7A);color:#fff}
+.dp-head-main{min-width:0}
+.dp-kicker{font-family:"Microsoft YaHei",sans-serif;font-size:11.5px;letter-spacing:.12em;color:rgba(255,255,255,.76)}
+.dp-head h3{margin:6px 0 6px;font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:22px;line-height:1.35}
+.dp-head p{margin:0;max-width:760px;font-size:13.5px;line-height:1.75;color:rgba(255,255,255,.88)}
+.dp-badges{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;flex:none;max-width:250px;padding-top:4px}
+.dp-badges span{padding:6px 10px;border:1px solid rgba(255,255,255,.34);border-radius:999px;background:rgba(255,255,255,.12);font-family:"Microsoft YaHei",sans-serif;font-size:12px;color:rgba(255,255,255,.95);white-space:nowrap}
+.dp-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:15px 22px;background:#fff;border-bottom:1px solid #E1EDF7}
+.dp-tools button{border:2px solid #C9DFF2;border-radius:9px;background:#fff;color:#245C8C;padding:10px 17px;font-family:"Microsoft YaHei",sans-serif;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 10px rgba(13,48,84,.05);transition:transform .16s ease,box-shadow .16s ease,filter .16s ease,background .16s ease}
+.dp-tools button:hover{background:#F2F8FF;border-color:#8DBFE9;transform:translateY(-1px)}
+.dp-tools button.primary{background:linear-gradient(135deg,#0B5CAB,#1F7BD6);border-color:#1F7BD6;color:#fff}
+.dp-tools button.primary:hover{filter:brightness(1.06)}
+.dp-tools button[data-dp-panel="archive"]{background:linear-gradient(135deg,#2E9E6B,#1F7A55);border-color:#2E9E6B;color:#fff;box-shadow:0 8px 18px rgba(46,158,107,.22)}
+.dp-tools button[data-dp-panel="sim"]{background:linear-gradient(135deg,#D17A1E,#B45F12);border-color:#D17A1E;color:#fff;box-shadow:0 8px 18px rgba(209,122,30,.24)}
+.dp-tools button[data-dp-panel="archive"]:hover,.dp-tools button[data-dp-panel="sim"]:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.dp-tools button.ghost{background:#F7FBFF;color:#5B7188;border-color:#DCEAF7}
+.dp-note{margin:0;padding:12px 22px 0;font-family:"Microsoft YaHei",sans-serif;font-size:12.5px;line-height:1.7;color:#5B7188}
+.dp-frame{display:block;width:100%;height:780px;border:0;background:#fff;margin-top:10px}
+.dp-fallback{margin:0;padding:10px 22px 16px;font-family:"Microsoft YaHei",sans-serif;font-size:12px;line-height:1.6;color:#7A8DA0}
+.dp-fallback a{color:#1F6EAE;text-decoration:none;border-bottom:1px dashed #9CC7E8}
+.dp-task-entry{margin:18px 0 2px;display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.dp-inline{display:inline-flex;align-items:center;gap:9px;padding:10px 16px 10px 11px;border:2px solid transparent;border-radius:10px;background:#fff;font-family:"Microsoft YaHei",sans-serif;font-size:14px;font-weight:700;line-height:1.35;cursor:pointer;text-align:left;box-shadow:0 5px 14px rgba(13,48,84,.08);transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease}
+.dp-inline::before{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;color:#fff;font-size:11px;font-weight:800;flex:none}
+.dp-inline[data-dp-panel="archive"]{background:#EAF9F2;border-color:#2E9E6B;color:#126B4F}
+.dp-inline[data-dp-panel="archive"]::before{content:"档";background:#2E9E6B}
+.dp-inline[data-dp-panel="sim"]{background:#FFF4E4;border-color:#D17A1E;color:#8A4B00}
+.dp-inline[data-dp-panel="sim"]::before{content:"演";background:#D17A1E}
+.dp-inline:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(13,48,84,.12)}
+.dp-inline[data-dp-panel="archive"]:hover{background:#DDF4E8;border-color:#24845A}
+.dp-inline[data-dp-panel="sim"]:hover{background:#FFEACB;border-color:#B56512}
+.dp-inline:focus-visible{outline:3px solid rgba(31,123,214,.25);outline-offset:2px}
+.dp-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);z-index:95;max-width:82vw;padding:11px 15px;border-radius:10px;background:#0B2B4A;color:#fff;font-family:"Microsoft YaHei",sans-serif;font-size:13px;line-height:1.5;box-shadow:0 12px 30px rgba(8,43,78,.28);opacity:0;pointer-events:none;transition:all .22s ease}
+.dp-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:760px){.dp-head{flex-direction:column;padding:16px}.dp-badges{justify-content:flex-start;max-width:none}.dp-tools{padding:12px 16px}.dp-note{padding:10px 16px 0}.dp-fallback{padding:10px 16px 14px}.dp-inline{width:100%}}
+@media print{.digital-practice{break-inside:avoid}.dp-tools,.dp-fallback,.dp-task-entry{display:none!important}.dp-frame{height:1200px}}
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">8</span><span>项目8 · 托幼衔接与适应支持</span><small>网页版</small></div>
+  <div class="top-actions">
+    <button id="edit-toggle" type="button">编辑页面</button>
+    <button id="save-page" type="button" hidden>保存 HTML</button>
+    <button id="assistant-toggle" type="button" aria-controls="ai-panel" aria-expanded="false">AI 助教</button>
+  </div>
+</header>
+<div id="edit-hint">编辑模式：可直接修改文字和表格；完成后点“完成编辑”，再点“保存 HTML”。</div>
+<div class="book-wrap">
+
+<main id="book">
+  
+<header class="hero">
+  <div class="hero-kicker">项目8 · 数字教材网页版</div>
+  <h1>托幼衔接与适应支持</h1>
+  <p class="hero-sub">从托班到小班的连续支持</p>
+  <div class="hero-meta">
+    <span>可编辑文本</span><span>7处气泡注释</span><span>1段微课</span><span>数字档案</span><span>情境仿真</span><span>AI 助教</span>
+  </div>
+</header>
+  
+<nav class="toc" aria-label="页面目录">
+  <a href="#daoxue">项目导学</a>
+  <a href="#nengli">能力图谱</a>
+  <a href="#mubiao">学习目标</a>
+  <a href="#task-8-1">任务8.1</a>
+  <a href="#task-8-2">任务8.2</a>
+  <a href="#task-8-3">任务8.3</a>
+  <a href="#task-8-4">任务8.4</a>
+  <a href="#task-8-5">任务8.5</a>
+  <a href="#digital-practice">数字档案与情境仿真</a>
+  <a href="#shuzhi">数智赋能</a>
+  <a href="#weike">微课</a>
+  <a href="#xiaojie">项目小结</a>
+  <a href="#pingjia">项目评价</a>
+  <a href="#zuoye">项目作业</a>
+</nav>
+  <section id="daoxue">
+    <h2 class="section-title"><span>01</span>项目导学</h2>
+    <p>托幼衔接<button class="note-bubble" type="button" aria-expanded="false" aria-controls="note-card" aria-label="注释：托幼衔接的“连续”在哪里" data-kicker="概念延伸" data-title="托幼衔接的“连续”在哪里" data-body="它从托班末期的经验梳理，延伸到交接、首周适应和后续跟踪；家庭、托班教师与小班教师共同参与。判断衔接是否有效，不看幼儿是否立刻不哭，而看安全感、参与度和关系是否逐步恢复。" data-tag="项目导学 · 对应任务8.1—8.5">i</button>是儿童从托育机构托班或幼儿园托班进入幼儿园小班时，家庭、托育机构和幼儿园围绕照护、作息、关系和经验形成的连续支持。它不等同于提前学习小班课程，也不是让儿童重新适应一套完全陌生的规则，而是在保留熟悉照护做法的基础上，逐步扩展环境、关系和活动范围。托幼衔接的关键，是照护关系、作息程序、交接信息和家园沟通的连续。</p>
+    <p>本项目以一名即将从托班升入小班的幼儿为情境，完成可沿用照护做法识别、交接信息整理、衔接需求分析、首周支持目标确定以及实施与评价五项任务。通过学习本项目，学习者应能识别可沿用的照护做法、整理交接信息、分析衔接需求、确定首周目标并实施评价，同时强化儿童优先、隐私保护、家园协同和托幼一体化服务意识。</p>
+    <h3 class="sub-title">项目任务</h3>
+    <div class="table-wrap"><table class="project-table"><thead><tr><th>任务</th><th>主要工作</th></tr></thead><tbody><tr><td>8.1 识别可沿用的照护做法</td><td>通过托班一日生活观察、家长访谈和托班教师访谈，梳理睡眠、进餐、如厕、安抚和分离经验，区分可延续、需调整和需家庭配合的做法。</td></tr><tr><td>8.2 整理托幼衔接交接信息</td><td>汇总健康与过敏、作息与安抚、进餐/如厕/午睡、分离经验和家庭沟通偏好，形成交接单；与家庭确认授权范围后，交接给小班教师、保育员和保健员等相关岗位。</td></tr><tr><td>8.3 分析托幼衔接需求</td><td>对照托班与小班的环境、作息、规则、师幼关系和同伴群体，结合幼儿表现与家庭顾虑，确定2—3条优先需求。</td></tr><tr><td>8.4 确定首周支持目标</td><td>把优先需求转成可观察的首周目标，写明支持措施、责任人、观察时点和家园配合方式。</td></tr><tr><td>8.5 实施与评价衔接支持</td><td>按首周支持方案实施，连续记录幼儿在入园、进餐、午睡、如厕和同伴活动中的表现，周末与家庭、小班教师回顾并调整。</td></tr></tbody></table></div>
+  </section>
+
+  <section id="nengli">
+    <h2 class="section-title"><span>02</span>能力图谱</h2>
+    <figure class="ability">
+      <a href="assets_project8/ability_map.png" target="_blank" rel="noopener">
+        <img src="assets_project8/ability_map.png" alt="项目8能力图谱：任务、能力模块与能力要求">
+      </a>
+      <figcaption>图8-1　项目8能力图谱：任务、能力模块与能力要求</figcaption>
+    </figure>
+  </section>
+
+  <section id="mubiao">
+    <h2 class="section-title"><span>03</span>学习目标</h2>
+    <div class="objectives">
+<div class="objective"><h3>技能目标</h3><ul><li>能通过观察、访谈和交接资料，识别托班与家庭中可沿用的照护做法。</li><li>能整理托幼衔接交接信息，与家庭确认授权范围，并完成面对面交接。</li><li>能分析幼儿的衔接需求，确定首周支持目标，实施并评价衔接支持。</li></ul></div><div class="objective"><h3>知识目标</h3><ul><li>理解托幼衔接的内涵、连续性与双向性。</li><li>了解托幼衔接中环境、作息、师幼关系和同伴群体的变化。</li><li>掌握交接信息、首周支持目标和观察评价的基本要求。</li></ul></div><div class="objective"><h3>素养目标</h3><ul><li>树立“儿童优先、生命至上”的职业信念，尊重幼儿差异，保护幼儿和家庭隐私。</li><li>形成观察先行、依据事实判断、持续反思的专业习惯。</li><li>具备家园协同、责任意识和托幼一体化服务意识。</li></ul></div>
+    </div>
+  </section>
+
+  <section id="tasks">
+    <h2 class="section-title"><span>04</span>项目任务实施</h2>
+
+    <section class="task" id="task-8-1">
+      <div class="task-head"><span>任务8.1</span><h3>识别可沿用的照护做法</h3></div>
+      <p class="lead">乐乐在托班生活了近两年，即将升入小班。妈妈担心小班老师不知道他午睡要抱小毯子、吃饭慢；托班老师说“孩子挺乖，就是吃饭慢”。小班教师需要在这些信息里找到真正能沿用的照护做法。</p>
+      <p><strong class="label">任务要求：</strong>通过托班一日生活观察、家长访谈和托班教师访谈，梳理乐乐在睡眠、进餐、如厕、安抚和分离时的具体做法，区分可延续、需调整和需家庭配合三类。</p>
+      <p><strong class="label">完成要点：</strong>能说出至少3条可延续做法及其理由；能指出1—2条需要调整的做法；记录区分事实与建议，并与家庭、托班教师确认。</p>
+      <h4 class="minor-title">知识储备</h4>
+      <ul class="bullets"><li>托幼衔接的连续性包括关系连续、作息程序连续和信息连续；可沿用照护做法<button class="note-bubble" type="button" aria-expanded="false" aria-controls="note-card" aria-label="注释：什么算“可沿用”" data-kicker="概念辨析" data-title="什么算“可沿用”" data-body="判断标准不是“托班一直这样做”，而是“小班还能安全地这样做”。能保留的尽量保留，与集体安全、卫生或作息冲突的才调整；调整时先改环境或流程，不先改幼儿。" data-tag="任务8.1">i</button>是连续性在日常生活里的具体载体。</li><li>可沿用照护做法，是指能在小班环境继续使用、且不违背集体安全与作息的照护方式，不是把托班做法原样复制。</li><li>可沿用的做法包括入睡方式、安抚物、进餐节奏、如厕提示、告别方式和喜欢的活动。</li><li>需要调整的做法通常与集体安全、卫生、作息或班级人数有关，调整要渐进。</li><li>观察记录要写清时间、情境、幼儿信号和成人回应，避免只写“乖/不乖”。</li><li>家长和托班教师都是信息源；访谈要问“最近一次”的具体过程。</li><li>梳理结果用“可延续—需调整—需家庭配合”三栏呈现，便于小班教师使用。</li><li>与家庭确认哪些做法可以延续，并征得同意后再记录与交接。</li></ul>
+      <div class="theory"><div class="theory-title">理论链接</div><p>依恋理论指出，稳定的照护程序和安抚物能帮助幼儿在环境变化中保持安全感；生态系统理论提示，托班、家庭和小班之间的连续性，比单一场所的“适应训练”更重要。可沿用照护做法，实质是把幼儿已有的安全感资源带入新环境。识别时既要看幼儿在托班的真实表现，也要听家庭对“最近一次”的描述，避免把成人评价当成幼儿经验。</p></div>
+      <h4 class="minor-title">实操步骤</h4>
+      <div class="table-wrap"><table class="step-table"><thead><tr><th>步骤</th><th>操作内容</th></tr></thead><tbody><tr><td>1</td><td>观察托班一日生活：入园、进餐、午睡、如厕、活动各看1次，记录幼儿信号和成人回应。</td></tr><tr><td>2</td><td>访谈家长和托班教师：围绕“最近一次”提问，问清谁、何时、怎么做、幼儿什么反应。</td></tr><tr><td>3</td><td>梳理做法：把家庭和托班的做法分为可延续、需调整、需家庭配合三类，写清理由。</td></tr><tr><td>4</td><td>确认：与小班教师、家庭讨论优先延续的2—3条做法，形成共识。</td></tr></tbody></table></div>
+      <h4 class="minor-title">工具模板</h4>
+      <div class="table-wrap"><table class="tool-table"><thead><tr><th>生活环节</th><th>托班做法</th><th>幼儿信号</th><th>小班可否延续</th><th>调整建议</th></tr></thead><tbody><tr><td>睡眠</td><td>抱小毯子、拍睡</td><td>揉眼、找毯子</td><td>可延续</td><td>先保留安抚物，逐步过渡</td></tr><tr><td>进餐</td><td>老师喂、吃得慢</td><td>扭头、含饭</td><td>部分延续</td><td>先喂几口，再鼓励自己拿勺</td></tr><tr><td>如厕</td><td>老师提醒、把尿</td><td>夹腿、拉扯裤子</td><td>需调整</td><td>用固定时点提醒，逐步如厕</td></tr><tr><td>安抚</td><td>哭时抱、走动</td><td>伸手要抱</td><td>可延续</td><td>先抱后引导参与</td></tr><tr><td>分离</td><td>妈妈送到门口</td><td>抓衣角、哭</td><td>可延续</td><td>固定告别话术和接应人</td></tr></tbody></table></div>
+    </section>
+    <section class="task" id="task-8-2">
+      <div class="task-head"><span>任务8.2</span><h3>整理托幼衔接交接信息</h3></div>
+      <p class="lead">托班教师交接时只说“乐乐挺乖的，就是吃饭慢”。小班教师开学后才发现乐乐对鸡蛋过敏，家长很着急。交接信息不完整，让幼儿安全出现了风险。</p>
+      <p><strong class="label">任务要求：</strong>汇总乐乐的健康与过敏、作息与安抚、进餐/如厕/午睡、分离经验和家庭沟通偏好，形成一份托幼衔接交接信息单，与家庭确认授权范围后，面对面交接给小班教师、保育员和保健员等相关人员。</p>
+      <p><strong class="label">完成要点：</strong>交接单覆盖健康、作息、照护和家庭沟通；过敏信息写清过敏原、反应、处理办法和联系人；敏感信息经家庭同意，接收人及岗位明确。</p>
+      <h4 class="minor-title">知识储备</h4>
+      <ul class="bullets"><li>交接信息<button class="note-bubble" type="button" aria-expanded="false" aria-controls="note-card" aria-label="注释：交接不是“把档案交过去”" data-kicker="操作要点" data-title="交接不是“把档案交过去”" data-body="按“新教师能不能接住”筛选：保安全的事实优先，保连续的作息安抚其次，保沟通的家庭偏好再次；敏感信息最小化，交接后请接收人复述关键点。" data-tag="任务8.2">i</button>包括幼儿发展、健康与过敏、作息与安抚、进餐/如厕/午睡、分离经验和家庭沟通偏好；如涉及特殊需要，另行标注并征得同意。</li><li>交接信息分为事实、建议和隐私三类：事实可核对，建议供参考，隐私信息最小化。</li><li>过敏信息必须书面写清过敏原、反应、处理办法和联系人，不能只口头说。</li><li>交接要征得家庭同意，明确接收人及岗位，避免信息在转手中遗漏。</li><li>面对面交接比只发文件更可靠；接收人要能复述关键信息。</li><li>交接语言用客观描述，不用“乖/难带/娇气”等标签。</li><li>交接后要确认相关岗位知道“遇到问题先找谁”。</li><li>接收人包括小班教师、保育员、保健员等，按信息类型分别交接。</li><li>交接单要留版本和日期，避免信息过期。</li></ul>
+      <div class="theory"><div class="theory-title">理论链接</div><p>过渡理论强调，信息连续性是关系连续性的基础。交接不是把资料转手，而是让新教师理解幼儿已有的照护经验、家庭沟通方式和安全底线。交接单把事实、建议和隐私分开，既保证新教师能接续照护，也避免把无关信息带入新环境；过敏等安全信息必须书面、可追溯。</p></div>
+      <h4 class="minor-title">实操步骤</h4>
+      <div class="table-wrap"><table class="step-table"><thead><tr><th>步骤</th><th>操作内容</th></tr></thead><tbody><tr><td>1</td><td>分类整理：按健康、作息、照护、家庭四类梳理交接信息；如涉及特殊需要，另行标注。</td></tr><tr><td>2</td><td>家庭核对：逐项确认哪些信息可以交接、交给谁、用于什么。</td></tr><tr><td>3</td><td>填写交接单：事实与建议分栏，过敏信息单独提示。</td></tr><tr><td>4</td><td>面对面交接：请小班教师复述关键信息，确认接收人。</td></tr></tbody></table></div>
+      <h4 class="minor-title">工具模板</h4>
+      <div class="table-wrap"><table class="tool-table"><thead><tr><th>类别</th><th>内容</th><th>来源</th><th>家庭确认</th><th>接收人/岗位</th></tr></thead><tbody><tr><td>健康与过敏</td><td>鸡蛋过敏；皮疹/呕吐；忌口；联系人</td><td>家长/托班</td><td>已确认</td><td>小班教师/保育员/保健员</td></tr><tr><td>作息与安抚</td><td>午睡抱毯子；拍睡</td><td>托班观察</td><td>已确认</td><td>小班教师/保育员</td></tr><tr><td>进餐如厕午睡</td><td>吃饭慢；需提醒如厕</td><td>家长/托班</td><td>已确认</td><td>小班教师/保育员</td></tr><tr><td>分离经验</td><td>妈妈送到门口；抓衣角</td><td>家长/托班</td><td>已确认</td><td>小班教师/接应教师</td></tr><tr><td>家庭沟通</td><td>妈妈希望每天反馈</td><td>家长</td><td>已确认</td><td>小班教师/家园沟通负责人</td></tr></tbody></table></div>
+      <p class="dp-task-entry"><button type="button" class="dp-inline" data-dp-panel="archive">把交接信息写入数字档案 →</button></p>
+    </section>
+    <section class="task" id="task-8-3">
+      <div class="task-head"><span>任务8.3</span><h3>分析托幼衔接需求</h3></div>
+      <p class="lead">小班班级人数比托班多，作息更固定，教师希望幼儿自己进餐、自己如厕；乐乐在托班习惯老师喂、午睡要拍，妈妈担心他“跟不上”。</p>
+      <p><strong class="label">任务要求：</strong>对照托班与小班的环境、作息、规则、师幼关系和同伴群体，结合乐乐的表现和家庭顾虑，分析他的衔接需求，确定2—3条优先需求<button class="note-bubble" type="button" aria-expanded="false" aria-controls="note-card" aria-label="注释：优先需求不等于“最担心”" data-kicker="判断标准" data-title="优先需求不等于“最担心”" data-body="先看它是否卡住幼儿参与，再看成人能否在首周改变。家庭最担心的、教师最顺手的，都不一定最优先；优先的是“影响大、可改变、能观察”的那一条。" data-tag="任务8.3">i</button>。</p>
+      <p><strong class="label">完成要点：</strong>能从环境、作息、关系、个体经验四个维度分析；每条需求有观察或访谈依据；能区分幼儿需求与家长期待，选出优先需求。</p>
+      <h4 class="minor-title">知识储备</h4>
+      <ul class="bullets"><li>托幼衔接的常见变化包括环境与空间、作息与规则、师幼关系、同伴群体。</li><li>需求分析的核心，是看环境要求与幼儿已有经验之间哪里不匹配。</li><li>需求分析要基于观察、访谈和交接资料，不靠猜测。</li><li>幼儿个体差异包括气质、托班经验、语言表达、依恋和健康状况。</li><li>家庭顾虑要具体化，区分“幼儿需要什么”和“家长担心什么”。</li><li>优先需求选“影响大、可改变”的2—3条，不宜面面俱到。</li><li>需求写成可观察的表现，如“进餐时需要成人提示”“午睡需要安抚物”。</li><li>分析结果要与家庭、小班教师讨论，不替家庭下结论；记录保护隐私，不用诊断性标签。</li></ul>
+      <div class="theory"><div class="theory-title">理论链接</div><p>生态系统理论把托幼衔接看作多层环境的同时变化：班级规模、作息制度、师幼互动和家庭期待相互影响。需求分析不是给幼儿贴“适应能力”标签，而是找到环境要求与幼儿经验之间最需要搭桥的地方。分析时要把幼儿表现、家庭顾虑和托班经验放在一起看，避免只用单一行为下结论。</p></div>
+      <h4 class="minor-title">实操步骤</h4>
+      <div class="table-wrap"><table class="step-table"><thead><tr><th>步骤</th><th>操作内容</th></tr></thead><tbody><tr><td>1</td><td>对照托班和小班一日作息，列出环境、作息、规则、师幼关系的变化点。</td></tr><tr><td>2</td><td>观察幼儿在变化情境中的表现，记录时间、情境和成人支持。</td></tr><tr><td>3</td><td>访谈家庭和小班教师，收集担忧与期待。</td></tr><tr><td>4</td><td>筛选：用“影响大/可改变”选出2—3条优先需求。</td></tr></tbody></table></div>
+      <h4 class="minor-title">工具模板</h4>
+      <div class="table-wrap"><table class="tool-table"><thead><tr><th>变化维度</th><th>托班</th><th>小班</th><th>幼儿表现</th><th>家庭顾虑</th><th>优先</th></tr></thead><tbody><tr><td>环境</td><td>小组活动室</td><td>大班额、固定区域</td><td>进班后站着不动</td><td>怕找不到老师</td><td>高</td></tr><tr><td>作息</td><td>弹性作息</td><td>固定作息</td><td>午睡要拍</td><td>怕睡不着</td><td>高</td></tr><tr><td>规则</td><td>成人帮助</td><td>自己进餐/如厕</td><td>等老师喂</td><td>怕吃不饱</td><td>高</td></tr><tr><td>师幼关系</td><td>熟悉几位老师</td><td>新老师、新同伴</td><td>抓旧老师衣角</td><td>怕老师顾不上</td><td>中</td></tr><tr><td>同伴</td><td>平行游戏</td><td>更多集体活动</td><td>旁观</td><td>怕被推</td><td>中</td></tr></tbody></table></div>
+    </section>
+    <section class="task" id="task-8-4">
+      <div class="task-head"><span>任务8.4</span><h3>确定首周支持目标</h3></div>
+      <p class="lead">首周目标不能写成“适应良好”“不哭”，小班教师需要知道每天看什么、怎么做、谁来配合。</p>
+      <p><strong class="label">任务要求：</strong>把优先需求转成2—3条首周支持目标<button class="note-bubble" type="button" aria-expanded="false" aria-controls="note-card" aria-label="注释：目标不是写给检查看的" data-kicker="目标写法" data-title="目标不是写给检查看的" data-body="好目标要能回答三个问题：在什么情境下、幼儿能做到什么、教师怎么判断做到了。它既是教师每天观察的指标，也是家园沟通的共同语言；写不成观察句，就还不是目标。" data-tag="任务8.4">i</button>，每条写清可观察行为、支持措施、责任人、观察时点和家园配合方式，并与家庭、小班教师确认。</p>
+      <p><strong class="label">完成要点：</strong>目标写成幼儿在具体情境中可观察的行为；每条目标配支持措施、责任人和观察时点；目标数量适中，能在一周内观察。</p>
+      <h4 class="minor-title">知识储备</h4>
+      <ul class="bullets"><li>目标要具体、可观察、可达成，不写“适应良好”“不哭”。</li><li>一个可观察目标通常包含行为、条件和标准，如“入园后10分钟内进入活动区”。</li><li>首周目标聚焦“恢复参与”：入园过渡、进餐、午睡、如厕、同伴活动。</li><li>支持措施写清谁、何时、怎么做，避免“多关注”这类空话。</li><li>目标不宜多，2—3条即可；允许根据记录调整。</li><li>家庭配合要具体：送托人、告别方式、安抚物、反馈时间。</li><li>目标要尊重幼儿节奏，不把“安静服从”当成适应。</li><li>目标与措施要与小班教师、家庭共同确认，并写明观察时点。</li></ul>
+      <div class="theory"><div class="theory-title">理论链接</div><p>目标设置理论提示，具体、可观察的目标能降低环境变化带来的不确定性；过渡理论强调，首周支持要围绕“恢复参与”而不是“消除情绪”。首周目标应写清行为、条件和标准，并配上可执行的支持措施；目标数量不宜多，便于教师观察和调整。</p></div>
+      <h4 class="minor-title">实操步骤</h4>
+      <div class="table-wrap"><table class="step-table"><thead><tr><th>步骤</th><th>操作内容</th></tr></thead><tbody><tr><td>1</td><td>从优先需求中选2—3条，写成“幼儿在什么情境下能做什么”。</td></tr><tr><td>2</td><td>为每条目标配支持措施、责任人、观察时点。</td></tr><tr><td>3</td><td>与家庭确认送托人、告别方式、安抚物和反馈时间。</td></tr><tr><td>4</td><td>与小班教师确认分工和记录方式。</td></tr></tbody></table></div>
+      <h4 class="minor-title">工具模板</h4>
+      <div class="table-wrap"><table class="tool-table"><thead><tr><th>目标</th><th>可观察行为</th><th>支持措施</th><th>责任人</th><th>观察时点</th></tr></thead><tbody><tr><td>入园过渡</td><td>入园后10分钟内进入活动区</td><td>固定告别话术；老师接应</td><td>送托人/小班教师</td><td>每天晨间</td></tr><tr><td>进餐</td><td>午餐能自己拿勺吃一半</td><td>先喂几口，再鼓励自己吃</td><td>小班教师/保育师</td><td>每天午餐</td></tr><tr><td>午睡</td><td>在安抚物陪伴下入睡</td><td>保留小毯子；先拍睡</td><td>小班教师/保育师</td><td>每天午睡</td></tr><tr><td>如厕</td><td>能在提醒下进入如厕流程</td><td>固定时点提醒</td><td>小班教师/保育师</td><td>在园期间</td></tr></tbody></table></div>
+      <p class="dp-task-entry"><button type="button" class="dp-inline" data-dp-panel="sim">在情境仿真中练习实施与评价 →</button></p>
+    </section>
+    <section class="task" id="task-8-5">
+      <div class="task-head"><span>任务8.5</span><h3>实施与评价衔接支持</h3></div>
+      <p class="lead">首周实施后，乐乐前两天哭，第三天能自己走进活动区；午餐仍要老师喂；妈妈每天问“哭了吗”。</p>
+      <p><strong class="label">任务要求：</strong>按首周支持方案实施，连续记录幼儿在入园、进餐、午睡、如厕和同伴活动中的表现，周末与家庭、小班教师回顾，评价目标达成并调整后续支持。</p>
+      <p><strong class="label">完成要点：</strong>记录使用同一时点、同一情境、同一指标，能看出恢复参与的趋势；回顾有继续/调整/停止；后续支持有明确安排。</p>
+      <h4 class="minor-title">知识储备</h4>
+      <ul class="bullets"><li>实施记录要可比：同一时点<button class="note-bubble" type="button" aria-expanded="false" aria-controls="note-card" aria-label="注释：为什么要“同一时点”" data-kicker="记录方法" data-title="为什么要“同一时点”" data-body="晨间分离、午餐进餐、午睡入睡是三种不同压力，不能互相替代。固定时点之外，还要固定观察多久、由谁记录、记录后怎么用，否则“可比”只停在表格上。" data-tag="任务8.5">i</button>、同一情境、同一观察指标。比如都看晨间入园的分离表现，不要今天看晨间、明天看午餐。</li><li>恢复参与<button class="note-bubble" type="button" aria-expanded="false" aria-controls="note-card" aria-label="注释：比“哭不哭”更稳的指标" data-kicker="观察指标" data-title="比“哭不哭”更稳的指标" data-body="看幼儿能否回到活动、回到谁身边、用什么方式回来。同样哭5分钟，有的幼儿之后能自己玩，有的整天黏着教师，意义不同；要结合情境和后续参与判断。" data-tag="任务8.5">i</button>指幼儿情绪波动后能重新进入活动，不等于完全不哭；记录情绪平复的大致过程和重新参与的活动，比只记哭不哭更有用。</li><li>评价看连续几天的趋势，不因单日波动下结论；至少把一周记录放在一起比较。</li><li>调整依据包括观察记录、幼儿表达和家庭反馈；三者不一致时，先回到原始记录核对。</li><li>回顾用“继续/调整/停止”三栏：继续有效支持，调整执行困难或无效的措施，停止与幼儿反应不符的做法。</li><li>后续支持要写清第二周目标、责任人和复评时间，不能只写“继续观察”。</li><li>与家庭反馈用事实—表现—下一步，不贴标签；如“今天哭了3分钟，后来自己走到图书区”比“今天很乖”更有用。</li><li>交接给下一位教师时，保留关键记录和当前支持，说明哪些做法有效、哪些需继续观察。</li><li>评价结果用于改进，不用于给幼儿排名；不把单次哭闹当作“适应失败”。</li></ul>
+      <div class="theory"><div class="theory-title">理论链接</div><p>形成性评价强调，在衔接过程中持续收集证据、调整支持，而不是等结束后判断“适应好不好”。可比记录要求同一时点、同一情境、同一指标，让教师看见幼儿的变化，也让家庭参与有依据。回顾的价值不在于给幼儿排名，而在于决定下一步继续什么、调整什么、停止什么。</p></div>
+      <h4 class="minor-title">实操步骤</h4>
+      <div class="table-wrap"><table class="step-table"><thead><tr><th>步骤</th><th>操作内容</th></tr></thead><tbody><tr><td>1</td><td>按首周支持表实施：每天固定晨间入园、午餐、午睡、离园前4个时点记录，使用同一张记录表。</td></tr><tr><td>2</td><td>整理记录：周末把一周记录按“分离表现—情绪平复—参与活动—教师支持”四项汇总，标出变化趋势。</td></tr><tr><td>3</td><td>回顾：与家庭、小班教师逐项看目标，按“继续/调整/停止”讨论，明确下一周先改哪一项。</td></tr><tr><td>4</td><td>形成后续支持单：写清第二周目标、责任人、观察时点和复评时间，交接给相关教师。</td></tr></tbody></table></div>
+      <h4 class="minor-title">工具模板</h4>
+      <div class="table-wrap"><table class="tool-table"><thead><tr><th>日期</th><th>情境</th><th>幼儿表现</th><th>教师支持</th><th>调整</th></tr></thead><tbody><tr><td>周一</td><td>晨间入园</td><td>哭5分钟，抓衣角</td><td>教师短暂安抚后，带到活动区（积木、图书、娃娃家任选）</td><td>继续固定告别话术，观察情绪平复</td></tr><tr><td>周二</td><td>晨间入园</td><td>哭3分钟</td><td>教师接应，提供小车、积木等选择</td><td>继续同一告别程序</td></tr><tr><td>周三</td><td>晨间入园</td><td>自己走进活动区</td><td>教师指向活动区，幼儿自选积木或图书</td><td>继续，逐步延长自主活动</td></tr><tr><td>周四</td><td>午餐</td><td>等老师喂</td><td>先喂几口，再鼓励自己拿勺</td><td>改为半自主进餐：先自己吃，再补充</td></tr><tr><td>周五</td><td>午睡</td><td>抱毯子，拍抚入睡</td><td>保留毯子，减少拍抚</td><td>保留安抚物，逐步减少拍抚</td></tr></tbody></table></div>
+    </section>
+  </section>
+
+
+  <section id="digital-practice">
+    <h2 class="section-title"><span>05</span>数字档案与情境仿真</h2>
+    <p class="section-lead">把任务8.1—8.5中识别的照护做法、交接信息和首周目标，放进乐乐从托班到小班的连续档案，并在五个情境中练习交接、定目标、实施与评价。</p>
+    <div class="digital-practice">
+      <div class="dp-head">
+        <div class="dp-head-main">
+          <div class="dp-kicker">项目实训 · 乐乐 托班→小班</div>
+          <h3>让交接信息真正被接住</h3>
+          <p>数字档案保留可沿用的照护做法、健康与过敏、家庭沟通偏好和首周目标；情境仿真覆盖识别做法、交接信息、分析需求、确定目标、实施与评价五个场景。档案与仿真共用同一名幼儿，判断可以写回档案。</p>
+        </div>
+        <div class="dp-badges"><span>5个仿真场景</span><span>档案完整度</span><span>数据仅存本机</span></div>
+      </div>
+      <div class="dp-tools">
+        <button type="button" class="primary" data-dp-panel="archive">打开数字档案</button>
+        <button type="button" data-dp-panel="sim">进入情境仿真</button>
+        <button type="button" class="ghost" data-dp-scroll="task-8-1">回看任务8.1</button>
+      </div>
+      <p class="dp-note">建议顺序：先读档案中的事实与待核实信息，再进入情境仿真作判断；仿真结束后把“下一步”写回档案。课堂演示使用虚拟儿童，不输入真实姓名、照片或健康信息。</p>
+      <iframe class="dp-frame" id="dpFrame" src="项目8_乐乐托幼衔接_数字档案与仿真.html?embed=1" title="项目8 数字档案与情境仿真"></iframe>
+      <p class="dp-fallback">如嵌入内容未显示，可<a href="项目8_乐乐托幼衔接_数字档案与仿真.html" target="_blank" rel="noopener">在新窗口打开数字档案与情境仿真</a>。</p>
+    </div>
+  </section>
+
+  <section id="shuzhi" class="feature-section">
+    <div class="feature-head">
+      <div class="feature-kicker">数智赋能 · 06</div>
+      <h2>睡眠监测带与智能手表：让“看不见的变化”被看见</h2>
+    </div>
+    <p>转入新环境后，幼儿的睡眠、呼吸、如厕和活动节律都会变化。睡眠监测带、智能手表等可穿戴设备能提供连续数据，帮助教师发现“看不见的变化”。但设备只是观察的补充，不能替代教师现场观察和家园沟通。</p>
+    <p>使用前要明确：监测什么、谁来查看、异常怎么处理、数据保存多久。及时提示可以降低呼吸异常、长时间俯卧或口鼻遮挡等风险被延迟发现的可能性，但不能替代教师现场判断；设备品牌和功能不同，具体操作以说明书和园所制度为准。</p>
+    <h3 class="sub-title">能监测什么，教师怎么用</h3>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>监测数据</th><th>能看到什么</th><th>教师怎么用</th></tr></thead><tbody><tr><td>睡眠</td><td>入睡与醒来时间、睡眠时长、翻身和夜醒</td><td>与家庭作息核对，看首周睡眠是否逐步稳定</td></tr><tr><td>呼吸与心率</td><td>呼吸频率、心率波动、呼吸异常或口鼻遮挡提示</td><td>立即到床边看体位、面色和呼吸，再复核设备；异常按园所流程处理</td></tr><tr><td>如厕与离床</td><td>如厕次数、离床时间、夜间醒来时段</td><td>结合饮水和如厕习惯调整提醒，不因一次数据下结论</td></tr><tr><td>运动与活动</td><td>活动量、静坐时长、午睡后活动恢复</td><td>与观察记录互相印证，看参与是否逐步恢复</td></tr></tbody></table></div>
+    <h3 class="sub-title">使用流程</h3>
+    <ul class="bullets"><li>佩戴前：向家长说明目的、数据范围、使用期限和查看权限，取得书面同意；只采集与照护相关的数据。</li><li>首日：记录基线，包括入园前睡眠、如厕和活动习惯，避免把新环境第一天的数据当常态。</li><li>每日：固定时点看趋势，不频繁刷数据；呼吸异常、口鼻遮挡等提示要立即到床边查看，再复核设备和记录。</li><li>每周：把设备数据与教师观察、家长反馈放在一起回顾，决定继续、调整还是停止使用。</li><li>交接：把设备提示和人工观察一起写入交接记录，不把设备截图直接发到家长群。</li></ul>
+    <div class="callout warm">
+      <div class="callout-title">及时提示与使用范围</div>
+      <p>设备提示不等于诊断。呼吸异常、口鼻遮挡等报警要先到床边看体位、面色和呼吸，再复核设备；呼吸、心率等健康问题按园所卫生保健流程处理，必要时建议就医。</p>
+      <p>设备不能替代教师。设备是“提醒”，教师才是“判断”和“安抚”的主体，不能用监测数据代替巡视、回应和家园沟通。</p>
+      <p>数据最小化。只采集与照护相关的信息，不记录与照护无关的隐私；家长可查看、更正和退出，数据不对外分享。</p>
+    </div>
+    <h3 class="sub-title">报警后的处置顺序</h3>
+    <p>设备报警后，先看幼儿，再看设备；以下为一般处置顺序，具体以园所卫生保健制度和培训为准。</p>
+    <div class="table-wrap"><table class="step-table"><thead><tr><th>步骤</th><th>教师动作</th></tr></thead><tbody><tr><td>先到床边</td><td>看体位、面色、口唇和呼吸，检查口鼻是否被被褥、衣物遮挡。</td></tr><tr><td>先处理遮挡</td><td>轻轻调整体位、清理口鼻遮挡；不喂水、不摇晃，按园所流程处理。</td></tr><tr><td>再复核设备</td><td>检查佩戴位置、信号和电量，记录报警时间和教师到达时间。</td></tr><tr><td>报告与联系</td><td>通知保健员或园领导；按实际情况联系家长，必要时就医。</td></tr></tbody></table></div>
+  </section>
+
+  <section id="weike" class="feature-section feature-section--plain">
+    <h2 class="section-title"><span>07</span>数智赋能微课</h2>
+    <p class="section-lead">睡眠监测带：从“事后发现”到“及时查看”</p>
+    <p>先看设备怎样报警，再看教师怎样复核。观看时注意区分“设备提示”和“教师判断”，不要把所有异常都交给设备处理。</p>
+    <div class="player-wrap">
+      <div class="player">
+        <div class="player-top"><span class="dots"><i></i><i></i><i></i></span><span>数智赋能微课</span><span class="cam"></span></div>
+        <div class="player-screen">
+          <video id="sleep-video" controls playsinline preload="metadata" poster="assets_project8/video/sleep_monitor_poster.jpg">
+            <source src="assets_project8/video/sleep_monitor.mp4" type="video/mp4">
+            您的浏览器不支持视频播放。
+          </video>
+        </div>
+        <div class="player-foot"><span>数字教材 · 项目8</span><span>6分07秒</span></div>
+      </div>
+    </div>
+    <p class="video-caption">微课：数智赋能——睡眠监测带，守护幼儿安全睡眠的智慧助手</p>
+    <div class="callout cool">
+      <div class="callout-title">观看任务</div>
+      <ul>
+        <li>看设备记录了哪些数据，哪些数据需要教师到床边复核。</li>
+        <li>看报警出现后，教师先做什么、后做什么，哪些动作不能省。</li>
+        <li>看哪些环节不能交给设备，为什么仍然要保留教师巡视和家园沟通。</li>
+        <li>看完后回到8.5记录表，补一条“设备提示—教师复核—后续处理”的记录。</li>
+      </ul>
+    </div>
+    <h3 class="sub-title">观看记录</h3>
+    <p>记录一次设备提示或一次需要人工复核的异常；没有报警时，记录一次“正常但需确认”的情况。</p>
+    <div class="table-wrap"><table class="record-table"><thead><tr><th>时间/情境</th><th>设备提示</th><th>教师复核</th><th>后续处理</th></tr></thead><tbody><tr><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr><tr><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr><tr><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr><tr><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr></tbody></table></div>
+  </section>
+
+  <section id="xiaojie">
+    <h2 class="section-title"><span>08</span>项目小结</h2>
+    <p>本项目围绕托幼衔接的连续支持展开，内容包括可沿用照护做法识别、交接信息整理、衔接需求分析、首周支持目标确定以及实施与评价。通过本项目的学习，学习者掌握了照护做法梳理表、托幼衔接交接单、需求分析表、首周支持表和观察记录等实务工具，能够依据幼儿经验和环境变化设计衔接支持。</p>
+    <p>项目强调照护关系、作息程序和家园沟通的连续性：先识别幼儿已有的安全感资源，再通过完整交接、需求分析和可观察目标把支持带到小班；实施中以可比记录调整，最后与家庭、小班教师回顾。项目按“识别—交接—分析—目标—实施评价”的顺序展开，五个任务共同构成一份托幼衔接支持资料。</p>
+  </section>
+
+  <section id="pingjia">
+    <h2 class="section-title"><span>09</span>项目评价</h2>
+    <div class="table-wrap"><table class="eval-table"><thead><tr><th>评价维度</th><th>观察点</th><th>分值</th><th>自评</th><th>互评</th><th>师评</th></tr></thead><tbody><tr><td>照护做法识别</td><td>睡眠、进餐、如厕、安抚、分离五类各至少1条具体做法；每条注明观察/访谈来源；三类划分有理由。</td><td>10</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr><tr><td>交接信息</td><td>覆盖健康过敏、作息安抚、进餐如厕午睡、分离经验、家庭沟通五类；过敏信息含过敏原、反应、处理、联系人；接收人及岗位明确。</td><td>10</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr><tr><td>需求分析</td><td>环境、作息、规则、师幼关系、同伴五类变化中至少分析3类；每条需求有幼儿表现或家庭顾虑依据；优先需求2—3条并说明理由。</td><td>10</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr><tr><td>首周目标</td><td>每条目标含可观察行为、支持措施、责任人、观察时点；目标与优先需求对应；能在同一周内观察。</td><td>10</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr><tr><td>实施与评价</td><td>记录同一时点/情境/指标；能看出恢复参与趋势；回顾含继续/调整/停止及后续安排。</td><td>10</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr><tr><td>合计</td><td class="blank"></td><td>50</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr></tbody></table></div>
+    <p class="note-text">评价方式：成果袋 + 现场演练；每项10分，五项共50分。学生先自评，再由同伴和教师/园所导师评。</p>
+  </section>
+
+  <section id="zuoye">
+    <h2 class="section-title"><span>10</span>项目作业</h2>
+    <p class="quiz-note">单选题点击选项；多选题先选择，再点“提交答案”。选错会显示对应知识点，可再试。</p>
+    <h3 class="sub-title">单选题</h3>
+    <div class="quiz-item" data-answer="B" data-multi="false" data-explain="入托前访谈要问“最近一次”的具体过程：谁、何时、怎么做、幼儿怎么反应；概括评价不能替代可操作事实。">
+      <p><strong>1.</strong> 托幼衔接的主要目标是：（　　）</p>
+      <div class="quiz-options"><button class="quiz-option" type="button" data-letter="A">A．提前学习小学内容</button><button class="quiz-option" type="button" data-letter="B">B．保持照护连续性，帮助幼儿适应小班</button><button class="quiz-option" type="button" data-letter="C">C．让幼儿一周内完全不哭</button><button class="quiz-option" type="button" data-letter="D">D．让家长陪读</button></div>
+      <div class="quiz-actions"></div>
+      <div class="quiz-feedback" aria-live="polite"></div>
+    </div><div class="quiz-item" data-answer="B" data-multi="false" data-explain="单一来源都可能有偏差；观察、家长访谈和托班教师访谈结合，才能相互印证。">
+      <p><strong>2.</strong> 识别可沿用照护做法时，最可靠的信息来源是：（　　）</p>
+      <div class="quiz-options"><button class="quiz-option" type="button" data-letter="A">A．只看托班教师的评价</button><button class="quiz-option" type="button" data-letter="B">B．观察、家长访谈和托班教师访谈结合</button><button class="quiz-option" type="button" data-letter="C">C．只看家长的说法</button><button class="quiz-option" type="button" data-letter="D">D．网上搜索</button></div>
+      <div class="quiz-actions"></div>
+      <div class="quiz-feedback" aria-live="polite"></div>
+    </div><div class="quiz-item" data-answer="A" data-multi="false" data-explain="过敏信息必须书面写清过敏原、反应、处理办法和联系人，不能只凭口头告知。">
+      <p><strong>3.</strong> 交接信息中必须书面写清的是：（　　）</p>
+      <div class="quiz-options"><button class="quiz-option" type="button" data-letter="A">A．过敏原、反应、处理办法和联系人</button><button class="quiz-option" type="button" data-letter="B">B．家长的职业</button><button class="quiz-option" type="button" data-letter="C">C．幼儿最喜欢的玩具</button><button class="quiz-option" type="button" data-letter="D">D．家庭住址</button></div>
+      <div class="quiz-actions"></div>
+      <div class="quiz-feedback" aria-live="polite"></div>
+    </div><div class="quiz-item" data-answer="C" data-multi="false" data-explain="好目标要具体、可观察、可达成；“10分钟内进入活动区”比“适应良好”更可检验。">
+      <p><strong>4.</strong> 下面哪种首周目标写法更合适？（　　）</p>
+      <div class="quiz-options"><button class="quiz-option" type="button" data-letter="A">A．乐乐适应良好</button><button class="quiz-option" type="button" data-letter="B">B．乐乐不哭</button><button class="quiz-option" type="button" data-letter="C">C．乐乐入园后能在10分钟内进入活动区</button><button class="quiz-option" type="button" data-letter="D">D．乐乐喜欢老师</button></div>
+      <div class="quiz-actions"></div>
+      <div class="quiz-feedback" aria-live="polite"></div>
+    </div><div class="quiz-item" data-answer="D" data-multi="false" data-explain="幼儿身高属于个体特征，不是环境变化；班级人数、作息和教师分工才是环境或制度变化。">
+      <p><strong>5.</strong> 分析衔接需求时，下面哪项不属于环境变化？（　　）</p>
+      <div class="quiz-options"><button class="quiz-option" type="button" data-letter="A">A．班级人数</button><button class="quiz-option" type="button" data-letter="B">B．作息制度</button><button class="quiz-option" type="button" data-letter="C">C．教师分工</button><button class="quiz-option" type="button" data-letter="D">D．幼儿身高</button></div>
+      <div class="quiz-actions"></div>
+      <div class="quiz-feedback" aria-live="polite"></div>
+    </div><div class="quiz-item" data-answer="B" data-multi="false" data-explain="只有同一时点、同一情境、同一指标，记录才可比；否则无法判断变化。">
+      <p><strong>6.</strong> 实施记录要可比，应该：（　　）</p>
+      <div class="quiz-options"><button class="quiz-option" type="button" data-letter="A">A．每天更换观察指标</button><button class="quiz-option" type="button" data-letter="B">B．同一时点、同一情境、同一指标</button><button class="quiz-option" type="button" data-letter="C">C．只记录哭不哭</button><button class="quiz-option" type="button" data-letter="D">D．只写家长反馈</button></div>
+      <div class="quiz-actions"></div>
+      <div class="quiz-feedback" aria-live="polite"></div>
+    </div>
+    <h3 class="sub-title">多选题</h3>
+    <div class="quiz-item" data-answer="ABC" data-multi="true" data-explain="安抚物、入睡方式、进餐节奏可以延续；与集体安全冲突的做法不能原样保留。">
+      <p><strong>7.</strong> 可沿用的照护做法包括：（　　）</p>
+      <div class="quiz-options"><button class="quiz-option" type="button" data-letter="A">A．安抚物</button><button class="quiz-option" type="button" data-letter="B">B．入睡方式</button><button class="quiz-option" type="button" data-letter="C">C．进餐节奏</button><button class="quiz-option" type="button" data-letter="D">D．与集体安全冲突的做法</button></div>
+      <div class="quiz-actions"><button class="quiz-submit" type="button">提交答案</button></div>
+      <div class="quiz-feedback" aria-live="polite"></div>
+    </div><div class="quiz-item" data-answer="ABC" data-multi="true" data-explain="健康与过敏、作息与安抚、家庭沟通偏好都属于交接信息；教师个人评价不应写入。">
+      <p><strong>8.</strong> 交接信息应包括：（　　）</p>
+      <div class="quiz-options"><button class="quiz-option" type="button" data-letter="A">A．健康与过敏</button><button class="quiz-option" type="button" data-letter="B">B．作息与安抚</button><button class="quiz-option" type="button" data-letter="C">C．家庭沟通偏好</button><button class="quiz-option" type="button" data-letter="D">D．教师个人评价</button></div>
+      <div class="quiz-actions"><button class="quiz-submit" type="button">提交答案</button></div>
+      <div class="quiz-feedback" aria-live="polite"></div>
+    </div><div class="quiz-item" data-answer="ABC" data-multi="true" data-explain="目标要写可观察行为、支持措施、责任人与时点；“适应良好”太笼统，不是可观察目标。">
+      <p><strong>9.</strong> 首周支持目标应写清：（　　）</p>
+      <div class="quiz-options"><button class="quiz-option" type="button" data-letter="A">A．可观察行为</button><button class="quiz-option" type="button" data-letter="B">B．支持措施</button><button class="quiz-option" type="button" data-letter="C">C．责任人与时点</button><button class="quiz-option" type="button" data-letter="D">D．“适应良好”</button></div>
+      <div class="quiz-actions"><button class="quiz-submit" type="button">提交答案</button></div>
+      <div class="quiz-feedback" aria-live="polite"></div>
+    </div><div class="quiz-item" data-answer="ABC" data-multi="true" data-explain="评价要看恢复参与趋势、每日记录和家庭反馈；单次哭闹不能作为整体判断依据。">
+      <p><strong>10.</strong> 托幼衔接评价要看：（　　）</p>
+      <div class="quiz-options"><button class="quiz-option" type="button" data-letter="A">A．恢复参与趋势</button><button class="quiz-option" type="button" data-letter="B">B．每日记录</button><button class="quiz-option" type="button" data-letter="C">C．家庭反馈</button><button class="quiz-option" type="button" data-letter="D">D．单次哭闹</button></div>
+      <div class="quiz-actions"><button class="quiz-submit" type="button">提交答案</button></div>
+      <div class="quiz-feedback" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<div class="dp-toast" id="dpToast" role="status"></div>
+</div>
+
+<div class="note-card" id="note-card" role="tooltip" aria-hidden="true">
+  <button class="note-close" type="button" aria-label="关闭注释">×</button>
+  <div class="note-kicker">核心概念</div>
+  <h3 class="note-title"></h3>
+  <p class="note-body"></p>
+  <span class="note-tag"></span>
+  <span class="note-arrow" aria-hidden="true"></span>
+</div>
+
+<div class="ai-backdrop" id="ai-backdrop"></div>
+<aside class="ai-panel" id="ai-panel" aria-label="AI 助教" aria-hidden="true">
+  <header class="ai-head">
+    <div class="ai-title"><span class="ai-orb">AI</span><div><strong>AI 助教</strong><small>测试模式 · 本地问答</small></div></div>
+    <button class="ai-close" id="ai-close" type="button" aria-label="关闭 AI 助教">×</button>
+  </header>
+  <div class="ai-context"><b>当前内容</b>　项目8 · 托幼衔接与适应支持 / 数智赋能</div>
+  <div class="ai-log" id="ai-log" role="log" aria-live="polite">
+    <div class="msg bot"><span class="avatar">AI</span><div class="chat-bubble">你好，我是项目8的测试助教。可以问我睡眠监测带、交接信息、首周目标或隐私保护。</div></div>
+    <div class="msg user"><div class="chat-bubble">睡眠监测带能记录什么？</div></div>
+    <div class="msg bot"><span class="avatar">AI</span><div class="chat-bubble">可记录入睡与醒来时间、睡眠时长、翻身与夜醒、呼吸和心率异常提示、如厕与离床、活动量。它提供的是提示，具体还要教师到床边复核。</div></div>
+  </div>
+  <div class="ai-quick" aria-label="快捷问题">
+    <button type="button" data-quick="设备报警后教师先做什么？">报警后先做什么</button>
+    <button type="button" data-quick="数据能替代教师观察吗？">能替代观察吗</button>
+    <button type="button" data-quick="家长担心隐私怎么办？">隐私怎么办</button>
+  </div>
+  <form class="ai-form" id="ai-form">
+    <label class="sr-only" for="ai-input">输入问题</label>
+    <input id="ai-input" type="text" autocomplete="off" placeholder="问一个关于项目8的问题…">
+    <button type="submit">发送</button>
+  </form>
+  <div class="ai-foot">测试数据仅用于界面演示，不连接真实模型。</div>
+</aside>
+<script>
+(function(){
+  const e = (s) => s;
+  const book = document.getElementById('book');
+  const editToggle = document.getElementById('edit-toggle');
+  const savePage = document.getElementById('save-page');
+  const assistantToggle = document.getElementById('assistant-toggle');
+  const aiPanel = document.getElementById('ai-panel');
+  const aiClose = document.getElementById('ai-close');
+  const aiBackdrop = document.getElementById('ai-backdrop');
+  const aiLog = document.getElementById('ai-log');
+  const aiForm = document.getElementById('ai-form');
+  const aiInput = document.getElementById('ai-input');
+  const noteCard = document.getElementById('note-card');
+  const noteKicker = noteCard.querySelector('.note-kicker');
+  const noteTitle = noteCard.querySelector('.note-title');
+  const noteBody = noteCard.querySelector('.note-body');
+  const noteTag = noteCard.querySelector('.note-tag');
+  const noteArrow = noteCard.querySelector('.note-arrow');
+  const noteClose = noteCard.querySelector('.note-close');
+  const bubbles = Array.from(document.querySelectorAll('.note-bubble'));
+  const topbar = document.querySelector('.topbar');
+
+  let editing = false;
+  editToggle.addEventListener('click', function(){
+    editing = !editing;
+    book.contentEditable = editing ? 'true' : 'false';
+    book.spellcheck = false;
+    document.body.classList.toggle('editing', editing);
+    editToggle.textContent = editing ? '完成编辑' : '编辑页面';
+    savePage.hidden = !editing;
+    if (editing) book.focus();
+  });
+  savePage.addEventListener('click', function(){
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('[contenteditable]').forEach(function(el){ el.removeAttribute('contenteditable'); });
+    const cloneBody = clone.querySelector('body');
+    if (cloneBody) cloneBody.classList.remove('editing', 'ai-open');
+    const cloneEdit = clone.querySelector('#edit-toggle');
+    if (cloneEdit) cloneEdit.textContent = '编辑页面';
+    const cloneSave = clone.querySelector('#save-page');
+    if (cloneSave) cloneSave.hidden = true;
+    const html = '<!doctype html>\n' + clone.outerHTML;
+    const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '项目8托幼衔接_网页编辑稿.html';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+  });
+
+  let activeNote = null, pinned = false, hideTimer = 0;
+  function positionNote(trigger){
+    const rect = trigger.getBoundingClientRect();
+    const width = noteCard.offsetWidth, height = noteCard.offsetHeight;
+    const gap = 12, edge = 12;
+    const safeTop = topbar.getBoundingClientRect().bottom + 10;
+    let left = rect.left + rect.width / 2 - width / 2;
+    left = Math.max(edge, Math.min(left, window.innerWidth - width - edge));
+    let top = rect.top - height - gap;
+    let placement = 'top';
+    if (top < Math.max(edge, safeTop)) { top = rect.bottom + gap; placement = 'bottom'; }
+    if (top + height > window.innerHeight - edge) top = Math.max(edge, window.innerHeight - height - edge);
+    noteCard.style.left = left + 'px';
+    noteCard.style.top = top + 'px';
+    const arrowX = rect.left + rect.width / 2 - left;
+    noteArrow.style.left = Math.max(14, Math.min(width - 26, arrowX - 6)) + 'px';
+    if (placement === 'top') {
+      noteArrow.style.top = 'auto'; noteArrow.style.bottom = '-6px'; noteArrow.style.transform = 'rotate(45deg)';
+    } else {
+      noteArrow.style.top = '-6px'; noteArrow.style.bottom = 'auto'; noteArrow.style.transform = 'rotate(225deg)';
+    }
+  }
+  function openNote(trigger, pin){
+    window.clearTimeout(hideTimer);
+    if (activeNote && activeNote !== trigger) activeNote.setAttribute('aria-expanded','false');
+    activeNote = trigger; pinned = !!pin;
+    noteKicker.textContent = trigger.dataset.kicker || '术语注释';
+    noteTitle.textContent = trigger.dataset.title || '';
+    noteBody.textContent = trigger.dataset.body || '';
+    noteTag.textContent = trigger.dataset.tag || '';
+    noteTag.hidden = !trigger.dataset.tag;
+    noteCard.hidden = false;
+    noteCard.setAttribute('aria-hidden','false');
+    trigger.setAttribute('aria-expanded','true');
+    positionNote(trigger);
+    requestAnimationFrame(function(){ noteCard.classList.add('open'); });
+  }
+  function closeNote(){
+    window.clearTimeout(hideTimer);
+    noteCard.classList.remove('open');
+    noteCard.setAttribute('aria-hidden','true');
+    if (activeNote) activeNote.setAttribute('aria-expanded','false');
+    activeNote = null; pinned = false;
+    setTimeout(function(){ if (!noteCard.classList.contains('open')) noteCard.hidden = true; }, 180);
+  }
+  function scheduleClose(){ window.clearTimeout(hideTimer); hideTimer = setTimeout(function(){ if (!pinned) closeNote(); }, 140); }
+  bubbles.forEach(function(bubble){
+    bubble.addEventListener('mouseenter', function(){ if (!pinned) openNote(bubble,false); });
+    bubble.addEventListener('mouseleave', function(){ if (!pinned) scheduleClose(); });
+    bubble.addEventListener('focus', function(){ if (!pinned) openNote(bubble,false); });
+    bubble.addEventListener('blur', function(){ if (!pinned) scheduleClose(); });
+    bubble.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      if (activeNote === bubble && pinned) closeNote(); else openNote(bubble,true);
+    });
+  });
+  noteCard.addEventListener('mouseenter', function(){ window.clearTimeout(hideTimer); });
+  noteCard.addEventListener('mouseleave', function(){ if (!pinned) scheduleClose(); });
+  noteClose.addEventListener('click', function(ev){ ev.stopPropagation(); closeNote(); });
+  document.addEventListener('click', function(ev){
+    if (!noteCard.contains(ev.target) && !ev.target.closest('.note-bubble')) closeNote();
+  });
+
+  const QA_DATA = [
+    {q:'睡眠监测带能记录什么？', a:'可记录入睡与醒来时间、睡眠时长、翻身与夜醒、呼吸和心率异常提示、如厕与离床、活动量。它提供的是提示，具体还要教师到床边复核。', keys:['睡眠监测带','记录','监测','呼吸','心率','如厕','运动','睡眠']},
+    {q:'设备报警后教师先做什么？', a:'先到床边看体位、面色、口唇和呼吸，检查口鼻是否被被褥或衣物遮挡；再复核设备；最后按园所卫生保健流程报告和处理。不要只在手机上点“已读”。', keys:['报警','提示','窒息','遮挡','呼吸','先做','床']},
+    {q:'数据能替代教师观察吗？', a:'不能。设备是“提醒”，教师才是“判断”和“安抚”的主体；数据要和现场观察、家长反馈一起用。', keys:['替代','观察','教师','判断','设备']},
+    {q:'家长担心隐私怎么办？', a:'说明采集目的、范围、期限和查看权限，取得书面同意；只采集与照护相关的数据，家长可查看、更正和退出。', keys:['隐私','家长','同意','数据','查看']},
+    {q:'项目8要完成哪些任务？', a:'项目8有五项任务：识别可沿用照护做法、整理交接信息、分析衔接需求、确定首周支持目标、实施与评价衔接支持。', keys:['任务','项目8','8.1','8.5','五项']},
+    {q:'首周支持目标怎么写？', a:'写成“在什么情境下、幼儿能做到什么、教师怎么判断做到了”，并配支持措施、责任人、观察时点和家园配合方式。', keys:['首周','目标','观察','责任人']}
+  ];
+  function appendMsg(role, text){
+    const msg = document.createElement('div');
+    msg.className = 'msg ' + role;
+    if (role === 'bot') {
+      const avatar = document.createElement('span');
+      avatar.className = 'avatar'; avatar.textContent = 'AI'; msg.appendChild(avatar);
+    }
+    const bubble = document.createElement('div');
+    bubble.className = 'chat-bubble'; bubble.textContent = text;
+    msg.appendChild(bubble); aiLog.appendChild(msg); aiLog.scrollTop = aiLog.scrollHeight;
+    return msg;
+  }
+  function typingMsg(){
+    const msg = document.createElement('div');
+    msg.className = 'msg bot typing';
+    const avatar = document.createElement('span'); avatar.className = 'avatar'; avatar.textContent = 'AI';
+    const bubble = document.createElement('div'); bubble.className = 'chat-bubble'; bubble.textContent = '正在整理…';
+    msg.appendChild(avatar); msg.appendChild(bubble); aiLog.appendChild(msg); aiLog.scrollTop = aiLog.scrollHeight;
+    return msg;
+  }
+  function answerFor(question){
+    const text = question.trim().replaceAll(' ', '');
+    let best = null, bestScore = 0;
+    QA_DATA.forEach(function(item){
+      let score = 0;
+      if (text === item.q.trim().replaceAll(' ', '')) score += 100;
+      item.keys.forEach(function(key){ if (text.indexOf(key) !== -1) score += 1; });
+      if (score > bestScore) { bestScore = score; best = item; }
+    });
+    return best ? best.a : '这是本地测试模式，我暂时只配置了项目8的几个问题。你可以点下面的快捷问题，或问我“睡眠监测带”“报警处置”“隐私”等。';
+  }
+  function sendMsg(){
+    const text = aiInput.value.trim(); if (!text) return;
+    appendMsg('user', text); aiInput.value = '';
+    const typing = typingMsg();
+    setTimeout(function(){ typing.remove(); appendMsg('bot', answerFor(text)); aiInput.focus(); }, 480);
+  }
+  function setAI(open, focus){
+    document.body.classList.toggle('ai-open', open);
+    aiPanel.setAttribute('aria-hidden', open ? 'false' : 'true');
+    assistantToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    assistantToggle.classList.toggle('active', open);
+    if (open) { if (focus) aiInput.focus(); aiLog.scrollTop = aiLog.scrollHeight; }
+  }
+  assistantToggle.addEventListener('click', function(){ setAI(!document.body.classList.contains('ai-open'), true); });
+  aiClose.addEventListener('click', function(){ setAI(false, false); });
+  aiBackdrop.addEventListener('click', function(){ setAI(false, false); });
+  aiForm.addEventListener('submit', function(ev){ ev.preventDefault(); sendMsg(); });
+  document.querySelectorAll('[data-quick]').forEach(function(button){
+    button.addEventListener('click', function(){ aiInput.value = button.dataset.quick; sendMsg(); });
+  });
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape') {
+      if (document.body.classList.contains('ai-open')) setAI(false, false);
+      else closeNote();
+    }
+  });
+  document.querySelectorAll('.quiz-item').forEach(function(item){
+    const answer = item.dataset.answer;
+    const multi = item.dataset.multi === 'true';
+    const explain = item.dataset.explain || '';
+    const options = Array.from(item.querySelectorAll('.quiz-option'));
+    const feedback = item.querySelector('.quiz-feedback');
+    const submit = item.querySelector('.quiz-submit');
+    const selected = new Set();
+    let solved = false;
+
+    function showFeedback(correct) {
+      feedback.classList.add('show');
+      feedback.classList.toggle('correct', correct);
+      feedback.textContent = (correct ? '回答正确。' : '再想一想。') + '知识点：' + explain;
+    }
+
+    options.forEach(function(button){
+      button.addEventListener('click', function(){
+        if (solved) return;
+        const letter = button.dataset.letter;
+        if (multi) {
+          options.forEach(function(o){ o.classList.remove('wrong'); });
+          if (selected.has(letter)) {
+            selected.delete(letter);
+            button.classList.remove('selected');
+          } else {
+            selected.add(letter);
+            button.classList.add('selected');
+          }
+          return;
+        }
+        options.forEach(function(o){ o.classList.remove('wrong'); });
+        if (letter === answer) {
+          solved = true;
+          button.classList.add('correct');
+          options.forEach(function(o){ o.disabled = true; o.classList.remove('selected'); });
+          showFeedback(true);
+        } else {
+          button.classList.add('wrong');
+          showFeedback(false);
+        }
+      });
+    });
+
+    if (submit) {
+      submit.addEventListener('click', function(){
+        if (solved || selected.size === 0) return;
+        const chosen = Array.from(selected).sort().join('');
+        options.forEach(function(o){ o.classList.remove('wrong'); });
+        if (chosen === answer) {
+          solved = true;
+          options.forEach(function(o){
+            if (selected.has(o.dataset.letter)) o.classList.add('correct');
+            o.disabled = true;
+            o.classList.remove('selected');
+          });
+          showFeedback(true);
+        } else {
+          options.forEach(function(o){
+            if (selected.has(o.dataset.letter)) o.classList.add('wrong');
+          });
+          showFeedback(false);
+        }
+      });
+    }
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('assistant') === '0') {
+    setAI(false, false);
+  } else if (params.get('assistant') === '1') {
+    setAI(true, false);
+  } else if (window.matchMedia('(min-width:1280px)').matches) {
+    setAI(true, false);
+  }
+  if (params.get('section')) {
+    const target = document.getElementById(params.get('section'));
+    if (target) {
+      document.documentElement.style.scrollBehavior = 'auto';
+      const jump = function(){ target.scrollIntoView({block:'start'}); };
+      window.setTimeout(jump, 160);
+      window.setTimeout(jump, 700);
+      window.addEventListener('load', function(){ window.setTimeout(jump, 120); });
+    }
+  }
+  if (params.get('ask')) {
+    setAI(true, false);
+    aiInput.value = params.get('ask');
+    sendMsg();
+  }
+  if (params.get('edit') === '1') editToggle.click();
+})();
+
+  // ---------- embedded digital archive & simulation ----------
+  (function(){
+    const frame = document.getElementById('dpFrame');
+    if(!frame) return;
+    const section = document.getElementById('digital-practice');
+    const toast = document.getElementById('dpToast');
+    let pending = null;
+    let toastTimer = null;
+
+    function showToast(msg){
+      if(!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2400);
+    }
+    function send(panel){
+      if(location.protocol === 'file:'){
+        const src = frame.getAttribute('src') || '';
+        const base = src.split('?')[0];
+        frame.src = base + '?embed=1&view=' + (panel === 'sim' ? 'sim' : 'archive');
+        if(section) section.scrollIntoView({behavior:'smooth', block:'start'});
+        return;
+      }
+      pending = panel;
+      if(frame.contentWindow){ frame.contentWindow.postMessage({type:'select-panel', panel:panel}, '*'); }
+      if(section) section.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+    frame.addEventListener('load', function(){
+      if(pending && frame.contentWindow){
+        frame.contentWindow.postMessage({type:'select-panel', panel:pending}, '*');
+        pending = null;
+      }
+    });
+    document.querySelectorAll('[data-dp-panel]').forEach(function(btn){
+      btn.addEventListener('click', function(){ send(btn.dataset.dpPanel); });
+    });
+    document.querySelectorAll('[data-dp-scroll]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        const el = document.getElementById(btn.dataset.dpScroll);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+    window.addEventListener('message', function(e){
+      const d = e.data || {};
+      if(d.type === 'archive-height' && String(d.project) === '8'){
+        const h = Math.max(620, Math.min(6000, Number(d.height) || 0));
+        frame.style.height = h + 'px';
+      }
+      if(d.type === 'archive-scroll-top' && String(d.project) === '8'){
+        if(section) section.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+      if(d.type === 'archive-toast' && String(d.project) === '8'){
+        showToast(d.message || '已保存');
+      }
+      if(d.type === 'scroll-to'){
+        const el = document.getElementById(d.id);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  })();
+
+</script>
+</body>
+</html>

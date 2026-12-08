@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目9 3–6岁儿童家园社共育｜朵朵社区小主人数字档案与情境仿真</title>
+<style>
+:root{
+  --navy:#0B2B4A;--blue:#1F7BD6;--blue2:#0B5CAB;--teal:#2E8B8B;--green:#2F6B57;
+  --warm:#C98A2E;--ink:#17324D;--muted:#5B7188;--line:#DCEAF6;--bg:#F4F8FC;--paper:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 22px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(180deg,#2B8BE8,#0B5CAB);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}
+.brand strong{display:block;font-size:14px;line-height:1.35;color:var(--navy)}
+.brand small{display:block;color:var(--muted);font-size:10.5px;margin-top:1px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid #C9DFF2;background:#fff;color:#245C8C;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700}
+.btn:hover{background:#F2F8FF;border-color:#8DBFE9}
+.btn.primary{background:linear-gradient(135deg,#0B5CAB,#1F7BD6);border-color:#1F7BD6;color:#fff}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{background:#F7FBFF;color:#376A98}
+.hero{background:linear-gradient(135deg,#082B4E,#0B5CAB 58%,#1F6F7A);color:#fff;padding:34px 0 30px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;top:-100px;width:380px;height:380px;border:1px solid rgba(255,255,255,.16);border-radius:50%}
+.wrap{width:min(1280px,calc(100% - 40px));margin:0 auto;position:relative;z-index:1}
+.kicker{font-size:12px;letter-spacing:.12em;color:rgba(255,255,255,.75)}
+h1{font-size:clamp(26px,3.6vw,38px);line-height:1.25;margin:8px 0 8px;letter-spacing:.02em}
+.hero p{margin:0;font-size:14px;line-height:1.8;color:rgba(255,255,255,.86);max-width:980px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.badge{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);border-radius:999px;padding:6px 10px;font-size:11px;color:rgba(255,255,255,.92)}
+.main-tabs{display:flex;gap:8px;width:min(1280px,calc(100% - 40px));margin:18px auto 0;border-bottom:1px solid var(--line)}
+.tab{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:15px;padding:12px 16px;border-bottom:3px solid transparent}
+.tab.active{color:var(--navy);border-bottom-color:var(--blue)}
+main{width:min(1280px,calc(100% - 40px));margin:0 auto;padding:18px 0 50px}
+.panel{display:none}
+.panel.active{display:block}
+.notice{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border:1px solid #E7D6B7;background:#FFF9EE;border-radius:10px;color:#735322;font-size:12px;line-height:1.65;margin-bottom:16px}
+.notice b{color:#8A5A18}
+.profile{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 12px 28px rgba(16,48,80,.06);margin-bottom:16px}
+.avatar{width:66px;height:66px;border-radius:20px;background:linear-gradient(145deg,#1F7BD6,#0B5CAB);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;box-shadow:0 8px 18px rgba(11,92,171,.22)}
+.profile h2{margin:0;font-size:23px;color:var(--navy)}
+.profile .meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+.pill{font-size:11px;color:#376A98;background:#EFF7FF;border:1px solid #D6E8F8;border-radius:999px;padding:4px 8px}
+.ring{--p:72;width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--blue) calc(var(--p)*1%),#E8F1FA 0);display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.ring:before{content:"";position:absolute;inset:8px;background:#fff;border-radius:50%}
+.ring span{position:relative;z-index:1;font-size:16px;font-weight:800;color:var(--navy)}
+.ring small{position:relative;z-index:1;display:block;font-size:9px;color:var(--muted);text-align:center;line-height:1.2}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.subtab{border:1px solid #D6E6F5;background:#fff;color:#376A98;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700}
+.subtab.active{background:#0B5CAB;border-color:#0B5CAB;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px;box-shadow:0 8px 20px rgba(16,48,80,.045)}
+.card h3{margin:0 0 7px;font-size:14px;color:var(--navy)}
+.card p,.card li{font-size:12.5px;line-height:1.7;color:#3D556E;margin:0}
+.card ul{margin:0;padding-left:1.2em}
+.card li{margin-bottom:3px}
+.span2{grid-column:span 2}
+.span3{grid-column:1/-1}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:22px 0 10px}
+.section-head h2{margin:0;font-size:18px;color:var(--navy)}
+.section-head p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.alert{border-left:4px solid var(--warm);background:#FFFBF2;border-radius:0 10px 10px 0;padding:12px 14px;font-size:12.5px;line-height:1.7;color:#6B5325}
+.alert b{color:#8A5A18}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{background:#F4FAFF;border:1px solid #DCEAF7;border-radius:999px;padding:5px 9px;font-size:11.5px;color:#376A98}
+.chip.warn{background:#FFF7E7;border-color:#EAD4AE;color:#8A5A18}
+.missing{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.missing button{border:1px dashed #D8A64E;background:#FFFDF8;color:#8A5A18;border-radius:8px;padding:6px 9px;font-size:11.5px}
+.timeline{display:grid;gap:10px}
+.record{border:1px solid var(--line);border-left:5px solid #8DBFE9;background:#fff;border-radius:10px;padding:12px 13px}
+.record .rhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.record .rhead b{font-size:13px;color:var(--navy)}
+.record .rhead span{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.record .tag{display:inline-block;background:#EFF7FF;color:#2C6EA8;border:1px solid #D6E8F8;border-radius:5px;padding:2px 6px;font-size:10px;margin:5px 5px 0 0}
+.record p{margin:7px 0 0;font-size:12px;line-height:1.65;color:#3D556E}
+.record p b{color:#244C73}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
+.filter{border:1px solid #D6E6F5;background:#fff;color:#376A98;border-radius:999px;padding:6px 10px;font-size:11.5px}
+.filter.active{background:#0B5CAB;border-color:#0B5CAB;color:#fff}
+.add-form{background:#F7FBFF;border:1px solid #DCEAF7;border-radius:12px;padding:14px;margin-top:12px}
+.add-form h3{margin:0 0 9px;font-size:14px;color:var(--navy)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.form-grid .full{grid-column:1/-1}
+label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;border:1px solid #C9DFF2;border-radius:8px;background:#fff;color:var(--ink);padding:8px 9px;font-size:12px;line-height:1.5}
+textarea{min-height:62px;resize:vertical}
+.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:9px}
+.goal{border:1px solid var(--line);border-radius:12px;background:#fff;padding:13px 14px;margin-bottom:9px}
+.goal .ghead{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.goal b{font-size:13px;color:var(--navy)}
+.goal .status{font-size:10.5px;border-radius:999px;padding:3px 7px;background:#EFF7FF;color:#2C6EA8;border:1px solid #D6E8F8}
+.goal p{font-size:12px;color:#3D556E;line-height:1.7;margin:6px 0 0}
+.goal .done{background:#EAF7F0;color:#236B4E;border-color:#BFE3D2}
+.sim-intro{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 12px 28px rgba(16,48,80,.06)}
+.sim-intro h2{margin:0 0 6px;font-size:22px;color:var(--navy)}
+.sim-intro p{font-size:13px;line-height:1.8;color:#3D556E}
+.sim-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.rule{background:#F7FBFF;border:1px solid #DCEAF7;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6;color:#34536E}
+.stage{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 28px rgba(16,48,80,.06)}
+.stage-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}
+.progress{flex:1;height:8px;background:#E8F1FA;border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#0B5CAB,#2E8B8B);width:33%;transition:width .25s ease}
+.stage-no{font-size:11px;color:var(--muted);white-space:nowrap}
+.scene-title{font-size:18px;color:var(--navy);margin:4px 0 8px}
+.situation{background:#F7FBFF;border:1px solid #DCEAF7;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.8;color:#34536E}
+.meters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:13px 0}
+.meter{background:#F8FBFE;border:1px solid #E3EEF8;border-radius:9px;padding:9px 10px}
+.meter .mh{display:flex;justify-content:space-between;font-size:11px;color:#3E5A74;margin-bottom:5px}
+.meter .mh b{color:var(--navy)}
+.mbar{height:7px;background:#E5EFF8;border-radius:999px;overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--teal);width:60%;transition:width .3s ease}
+.choices{display:grid;gap:8px;margin-top:12px}
+.choice{text-align:left;border:1px solid #D6E6F5;background:#fff;border-radius:10px;padding:11px 12px;color:#2E4A64;font-size:12.5px;line-height:1.65}
+.choice:hover{border-color:#8DBFE9;background:#F6FAFF}
+.choice:disabled{opacity:.55;cursor:default}
+.feedback{display:none;margin-top:12px;border-left:4px solid var(--warm);background:#FFFBF2;border-radius:0 10px 10px 0;padding:12px 14px;font-size:12.5px;line-height:1.75;color:#6B5325}
+.feedback.show{display:block}
+.feedback b{color:#8A5A18}
+.feedback .next{margin-top:8px;display:flex;justify-content:flex-end}
+.summary{display:none;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.summary.show{display:block}
+.summary h3{margin:0 0 5px;font-size:18px;color:var(--navy)}
+.summary p{font-size:12.5px;line-height:1.75;color:#3D556E}
+.score{font-size:30px;font-weight:800;color:var(--blue2)}
+.rubric{width:100%;border-collapse:collapse;margin:10px 0;font-size:12px}
+.rubric th,.rubric td{border:1px solid #DCEAF7;padding:7px 8px;text-align:left}
+.rubric th{background:#EFF7FF;color:#244C73}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#0B2B4A;color:#fff;border-radius:10px;padding:10px 14px;font-size:12px;opacity:0;pointer-events:none;transition:all .25s ease;z-index:99;max-width:90vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.footer{width:min(1280px,calc(100% - 40px));margin:0 auto;padding:0 0 30px;color:#7A8DA0;font-size:11px;line-height:1.7}
+@media(max-width:980px){.grid{grid-template-columns:1fr 1fr}.profile{grid-template-columns:auto 1fr}.ring{grid-column:2;justify-self:end}.span2{grid-column:1/-1}.sim-rules{grid-template-columns:1fr}}
+@media(max-width:640px){.wrap,main,.main-tabs,.footer{width:calc(100% - 24px)}.profile{grid-template-columns:1fr}.avatar{width:56px;height:56px}.ring{grid-column:1;justify-self:start}.grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.meters{grid-template-columns:1fr}.topbar{padding:9px 12px}.brand small{display:none}.actions .btn{padding:7px 9px;font-size:11px}}
+@media print{.topbar,.hero,.main-tabs,.subtabs,.notice,.actions,.sim-intro,.stage,.footer,.toast{display:none!important}body{background:#fff}.panel{display:block!important}#sim{display:none!important}main{width:100%;padding:0}.profile,.card,.record{box-shadow:none}}
+
+/* ---------- embedded in project page ---------- */
+body.embed{background:#fff}
+body.embed .topbar{position:static;padding:8px 14px;background:#F7FBFF}
+body.embed .topbar .brand{display:none}
+body.embed .topbar .actions{margin-left:auto}
+body.embed .hero,body.embed .footer{display:none!important}
+body.embed .main-tabs{width:100%;margin:0;padding:0 14px;background:#fff;position:sticky;top:0;z-index:30}
+body.embed .tab[data-panel="archive"].active{border-bottom-color:#2E9E6B;color:#176B4F}
+body.embed .tab[data-panel="sim"].active{border-bottom-color:#D17A1E;color:#8A4B00}
+body.embed main{width:100%;padding:12px 16px 24px}
+body.embed .wrap{width:100%}
+body.embed .notice{margin-bottom:12px}
+body.embed .profile{margin-top:0}
+@media(max-width:640px){body.embed main{padding:10px}body.embed .main-tabs{padding:0 6px}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">9</span>
+    <div><strong>项目9 · 3–6岁儿童家园社共育</strong><small>社区小主人：数字档案与情境仿真</small></div>
+  </div>
+  <div class="actions">
+    <button class="btn ghost" id="printBtn" type="button">打印档案</button>
+    <button class="btn" id="downloadBtn" type="button">导出 JSON</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">《0-6岁儿童家园社共育：理论与实务》· 数字教材样件</div>
+    <h1>朵朵社区小主人：儿童参与数字档案与情境仿真</h1>
+    <p>4—5岁儿童的活动范围从幼儿园扩展到社区。本页把“社区资源、儿童任务、安全与角色”放在一起：先核实资源，再设计参与，最后用证据评估活动效果。</p>
+    <div class="badges"><span class="badge">虚拟儿童 · 教学演示</span><span class="badge">数据仅存本机</span><span class="badge">3个仿真场景</span><span class="badge">档案—仿真—评价闭环</span></div>
+  </div>
+</section>
+
+<nav class="main-tabs">
+  <button class="tab active" data-panel="archive" type="button">儿童发展数字档案</button>
+  <button class="tab" data-panel="sim" type="button">活动情境仿真</button>
+</nav>
+
+<main>
+  <div class="notice"><span>ⓘ</span><div><b>教学仿真说明：</b>朵朵为化名，档案为教学虚构；请勿在课堂页面输入真实儿童姓名、照片或健康信息。真实园所试点须取得监护人同意并做脱敏处理。</div></div>
+
+  <section class="panel active" id="archive">
+    <div class="profile">
+      <div class="avatar">朵</div>
+      <div>
+        <h2>朵朵</h2>
+        <div class="meta"><span class="pill">4岁半</span><span class="pill">中班</span><span class="pill">档案编号 DD-4Y-01</span><span class="pill">主要沟通人：妈妈</span></div>
+      </div>
+      <div class="ring" id="ring" style="--p:72"><div><span id="ringText">72%</span><small>档案完整度</small></div></div>
+    </div>
+
+    <div class="subtabs">
+      <button class="subtab active" data-sub="overview" type="button">概览</button>
+      <button class="subtab" data-sub="health" type="button">资源与安全</button>
+      <button class="subtab" data-sub="evidence" type="button">观察证据</button>
+      <button class="subtab" data-sub="goals" type="button">支持目标</button>
+    </div>
+
+    <div id="sub-overview">
+      <div class="grid">
+        <div class="card"><h3>社区资源</h3><p>社区花园、垃圾分类点、社区服务站、图书馆；已核实开放时间、预约方式、费用、人数上限和联系人。</p></div>
+        <div class="card"><h3>儿童参与</h3><p>朵朵喜欢自然观察，愿意提问；面对陌生社区人员会害羞，需要小组陪同和具体任务卡。</p></div>
+        <div class="card"><h3>活动任务</h3><p>花园找3种植物并画观察卡；垃圾分类点问2个问题、做1次分类；社区服务站做一件小事。</p></div>
+        <div class="card"><h3>安全与健康</h3><p>花粉过敏；一名幼儿容易跑开。需人员配比、集合点、应急联系和活动点替代方案。</p></div>
+        <div class="card"><h3>三方角色</h3><p>教师负责设计与安全；家长志愿者负责小组陪同；社区人员负责接待、讲解与场地支持。</p></div>
+        <div class="card"><h3>家庭沟通</h3><p>妈妈希望提前知道路线、安全安排和孩子的参与情况；活动前需知情同意和接送确认。</p></div>
+        <div class="card span3"><h3>发展领域与证据分布</h3>
+          <div class="chips"><span class="chip">健康与动作</span><span class="chip">语言与认知</span><span class="chip">情绪与社会性</span><span class="chip">生活自理</span><span class="chip warn">社区参与：证据不足</span><span class="chip warn">同伴合作：证据不足</span></div>
+        </div>
+        <div class="card span3">
+          <h3>证据缺口</h3>
+          <div class="alert"><b>先核实资源，再设计任务。</b>当前资源信息只有名称，缺适用年龄、人数上限、费用、预约、路线和联系人；安全信息缺花粉过敏与“容易跑开”的具体观察。建议活动前补齐，否则“能不能去、怎样去”容易凭印象决定。</div>
+          <div class="missing"><button type="button" data-jump="evidence" data-filter="资源">补一条资源核实</button><button type="button" data-jump="evidence" data-filter="安全">补一条安全观察</button></div>
+        </div>
+      </div>
+      <div class="section-head"><div><h2>最近证据</h2><p>资源、参与、安全与角色都要有证据，便于教师和社区接续支持。</p></div><button class="btn primary" type="button" data-jump="sim">进入活动仿真</button></div>
+      <div class="timeline" id="recentList"></div>
+    </div>
+
+    <div id="sub-health" style="display:none">
+      <div class="grid">
+        <div class="card span2"><h3>资源与安全交接要点</h3><ul>
+          <li><b>资源：</b>社区花园、垃圾分类点、社区服务站；核实服务内容、适用年龄、人数上限、费用、预约和接待时间。</li>
+          <li><b>路线：</b>小区道路与花园入口；避开人流高峰；明确集合点、清点方式和替代路线。</li>
+          <li><b>健康：</b>花粉过敏；症状、处理办法和联系人；随身药品与应急流程。</li>
+          <li><b>人员：</b>教师、家长志愿者、社区人员；跑开幼儿一对一陪同；关键点有人值守。</li>
+          <li><b>家庭：</b>活动前知情同意，说明路线、任务、安全安排和接送方式。</li>
+        </ul></div>
+        <div class="card"><h3>三方协同</h3><p>教师负责活动设计与安全；家长志愿者负责小组陪同与情绪支持；社区人员负责接待、讲解和场地支持。三方在活动前进行短会，确认分工与应急联系。</p></div>
+        <div class="card span3"><h3>隐私与授权</h3><p>幼儿健康、过敏与家庭信息仅向参与活动的必要人员交接；活动照片和作品使用需征得家长同意。课堂版本使用虚拟数据，不出现真实姓名、照片和联系方式。</p></div>
+      </div>
+    </div>
+
+    <div id="sub-evidence" style="display:none">
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="全部" type="button">全部</button>
+        <button class="filter" data-filter="资源" type="button">资源</button>
+        <button class="filter" data-filter="参与" type="button">参与</button>
+        <button class="filter" data-filter="安全" type="button">安全</button>
+        <button class="filter" data-filter="角色" type="button">角色</button>
+        <button class="filter" data-filter="沟通" type="button">沟通</button>
+      </div>
+      <div class="timeline" id="evidenceList"></div>
+      <form class="add-form" id="addForm">
+        <h3>新增一条观察证据</h3>
+        <div class="form-grid">
+          <div><label for="fDate">日期</label><input id="fDate" type="date" required></div>
+          <div><label for="fSetting">情境</label><select id="fSetting"><option>社区</option><option>幼儿园</option><option>家庭</option><option>其他</option></select></div>
+          <div><label for="fDomain">领域</label><select id="fDomain"><option>资源</option><option>参与</option><option>安全</option><option>角色</option><option>沟通</option><option>健康</option></select></div>
+          <div><label for="fTitle">一句话标题</label><input id="fTitle" placeholder="如：午睡抱毯子" required></div>
+          <div class="full"><label for="fFact">事实描述（谁、何时、做了什么、幼儿反应）</label><textarea id="fFact" required></textarea></div>
+          <div class="full"><label for="fInterp">解释与待核实（不下诊断）</label><textarea id="fInterp"></textarea></div>
+          <div class="full"><label for="fNext">下一步支持</label><textarea id="fNext"></textarea></div>
+        </div>
+        <div class="form-actions"><button class="btn" type="reset">清空</button><button class="btn primary" type="submit">保存到档案</button></div>
+      </form>
+    </div>
+
+    <div id="sub-goals" style="display:none">
+      <div class="section-head"><div><h2>活动支持目标</h2><p>目标可观察、可达成；评价看恢复参与，不只看哭不哭。</p></div><button class="btn primary" type="button" data-jump="sim">进入仿真验证</button></div>
+      <div id="goalList"></div>
+      <div class="card span3" style="margin-top:10px"><h3>复评提示</h3><p>周五与家庭、教师按“继续—调整—停止”回顾一周记录；如果同一目标连续三天没有进展，先检查环境、作息或支持方式，而不是给幼儿贴“适应差”的标签。</p></div>
+    </div>
+  </section>
+
+  <section class="panel" id="sim">
+    <div class="sim-intro" id="simIntro">
+      <h2>活动情境仿真：资源、参与、突发</h2>
+      <p>你将以教师的身份，连续处理朵朵升入中班后的三个场景。每次选择都会改变“儿童参与、现场安全、三方协同”三个状态，并给出知识点反馈。选错可以回到本场景重试；系统会同时记录首次判断和最终选择，避免只记最后答案。任务结束后，可把本次支持记录写回朵朵的档案。</p>
+      <div class="sim-rules">
+        <div class="rule"><b>先看事实</b><br>每个场景都给出可观察信息，不直接告诉你“正确答案”。</div>
+        <div class="rule"><b>再做判断</b><br>选择支持方式，并承担相应后果；选错可回本场景重试。</div>
+        <div class="rule"><b>最后留证据</b><br>结束后生成活动支持记录，写回档案。</div>
+      </div>
+      <button class="btn primary" id="startSim" type="button">开始仿真</button>
+    </div>
+
+    <div class="stage" id="simStage" style="display:none">
+      <div class="stage-top"><div class="progress"><i id="simProgress"></i></div><div class="stage-no" id="stageNo">1 / 3</div></div>
+      <h2 class="scene-title" id="sceneTitle"></h2>
+      <div class="situation" id="sceneSituation"></div>
+      <div class="meters">
+        <div class="meter"><div class="mh"><span>儿童参与</span><b id="mSafety">60</b></div><div class="mbar"><i id="bSafety"></i></div></div>
+        <div class="meter"><div class="mh"><span>现场安全</span><b id="mPart">60</b></div><div class="mbar"><i id="bPart"></i></div></div>
+        <div class="meter"><div class="mh"><span>三方协同</span><b id="mTrust">60</b></div><div class="mbar"><i id="bTrust"></i></div></div>
+      </div>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="feedback"><div id="fbText"></div><div class="next"><button class="btn" id="retryBtn" type="button" style="display:none">再试一次</button><button class="btn primary" id="nextBtn" type="button">继续</button></div></div>
+      <div class="summary" id="summary">
+        <h3>仿真完成：你的活动支持判断</h3>
+        <p id="summaryText"></p>
+        <div class="score" id="finalScore"></div>
+        <table class="rubric"><thead><tr><th>维度</th><th>观察点</th><th>本次表现</th></tr></thead><tbody id="rubricBody"></tbody></table>
+        <div class="actions" style="justify-content:flex-start"><button class="btn primary" id="writeArchive" type="button">把活动支持记录写入档案</button><button class="btn" id="restartSim" type="button">重新演练</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="footer">说明：本页为教学仿真原型，不连接真实儿童数据；档案记录保存在本机浏览器，可用“导出 JSON”备份。真实园所使用须另行完成伦理审查、监护人同意和数据安全管理。</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => Array.from(root.querySelectorAll(s));
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const today = () => new Date().toISOString().slice(0,10);
+  const storeKey = 'duoduo-community-archive-v1';
+  const EMBED = new URLSearchParams(location.search).get('embed') === '1';
+  if(EMBED) document.body.classList.add('embed');
+  function notifyParentScroll(){ if(EMBED) parent.postMessage({type:'archive-scroll-top', project:'9'}, '*'); }
+
+  const initialRecords = [
+    {date:'2026-09-15', setting:'社区', domain:'资源', title:'社区花园核实：免费、需报备', fact:'社区花园可提供自然观察和种植体验；适合4—5岁；人数上限约30人；免费，需提前报备；联系人社区工作人员；步行约10分钟；花园可能因浇水临时关闭。', interp:'资源基本可用，但需准备替代活动点和天气备案；待核实无障碍通道与厕所位置。', next:'活动前再次确认开放状态；准备替代活动点。'},
+    {date:'2026-09-15', setting:'社区', domain:'资源', title:'垃圾分类点核实：需预约、可动手分类', fact:'垃圾分类点可提供分类讲解和现场观察；免费，需预约；讲解约20分钟；可安排幼儿动手分类；点位负责人接待；需错峰。', interp:'适合中班，但人数不宜过多；待核实活动当天人流和讲解人员。', next:'预约错峰时段；控制小组人数。'},
+    {date:'2026-09-16', setting:'幼儿园', domain:'参与', title:'花园观察：主动提问并记录叶子', fact:'朵朵蹲下摸叶子，问“这是什么”，把叶子贴到观察卡；教师描述“你发现了锯齿边”，示范轻摸。', interp:'对自然观察有兴趣，愿意提问；待核实花粉过敏和持续参与时间。', next:'给具体观察任务；准备替代材料；家长志愿者小组陪同。'},
+    {date:'2026-09-16', setting:'幼儿园', domain:'安全', title:'路线排查：小区道路与花园入口', fact:'路线经过小区道路和花园入口；活动当天可能有人流高峰；一名幼儿容易跑开；需人员配比、集合点、应急联系和替代路线。', interp:'路线可达，但需一对一陪同和关键点值守；待核实活动当天人流与天气。', next:'确定集合点、清点方式、应急联系和替代活动点。'},
+    {date:'2026-09-17', setting:'社区', domain:'参与', title:'服务站门口：给“门口采访/进去看看”两个选择', fact:'朵朵在社区服务站门口停住，说“不想进去”，抓住教师衣角；教师蹲下询问，给出“门口采访”和“进去看看”两个选择；家长志愿者陪同，朵朵选择门口采访。', interp:'需要过渡时间和选择权；不强迫进入；待核实是陌生环境还是任务不清楚。', next:'保留门口采访任务；下次先看照片或视频熟悉环境。'}
+];
+
+  let records = loadRecords();
+  let activeFilter = '全部';
+  let currentSub = 'overview';
+
+  function loadRecords(){
+    try{
+      const raw = localStorage.getItem(storeKey);
+      if(!raw) return initialRecords.slice();
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) && parsed.length ? parsed : initialRecords.slice();
+    }catch(e){ return initialRecords.slice(); }
+  }
+  function saveRecords(){
+    try{ localStorage.setItem(storeKey, JSON.stringify(records)); }catch(e){}
+    updateCompleteness();
+  }
+  function updateCompleteness(){
+    const base = 58;
+    const pct = Math.min(96, base + Math.min(30, records.length * 4));
+    const ring = $('#ring'); ring.style.setProperty('--p', pct); $('#ringText').textContent = pct + '%';
+  }
+  function recordHTML(r){
+    return `<article class="record"><div class="rhead"><b>${esc(r.title)}</b><span>${esc(r.date)} · ${esc(r.setting)}</span></div>
+      <span class="tag">${esc(r.domain)}</span><span class="tag">证据</span>
+      <p><b>事实：</b>${esc(r.fact)}</p>
+      ${r.interp ? `<p><b>解释/待核实：</b>${esc(r.interp)}</p>` : ''}
+      ${r.next ? `<p><b>下一步：</b>${esc(r.next)}</p>` : ''}
+    </article>`;
+  }
+  function renderRecent(){
+    const list = records.slice(-3).reverse();
+    $('#recentList').innerHTML = list.map(recordHTML).join('');
+  }
+  function renderEvidence(){
+    const list = activeFilter === '全部' ? records : records.filter(r => r.domain === activeFilter);
+    $('#evidenceList').innerHTML = list.length ? list.slice().reverse().map(recordHTML).join('') : `<div class="card"><p>该领域还没有证据。先记录事实，再写解释。</p></div>`;
+  }
+  function renderGoals(){
+    const goals = [
+      {t:'朵朵在小组陪同下完成3个活动点任务', d:'花园观察、垃圾分类点采访、社区服务站做一件小事；记录参与与支持。', s:'进行中'},
+      {t:'路线与人员配比明确，跑开幼儿一对一', d:'集合点、清点方式、应急联系和替代路线清楚；关键点有人值守。', s:'进行中'},
+      {t:'三方角色清楚，突发有替代方案', d:'教师设计安全、家长小组陪同、社区接待讲解；活动点关闭时有替代安排。', s:'待复评'}
+    ];
+    $('#goalList').innerHTML = goals.map((g,i)=>`<div class="goal"><div class="ghead"><b>${i+1}. ${g.t}</b><span class="status ${g.s==='已完成'?'done':''}">${g.s}</span></div><p>${g.d}</p></div>`).join('');
+  }
+  function renderAll(){ renderRecent(); renderEvidence(); renderGoals(); updateCompleteness(); }
+
+  function showSub(name){
+    currentSub = name;
+    ['overview','health','evidence','goals'].forEach(k=>{
+      const el = document.getElementById('sub-'+k); if(el) el.style.display = (k===name?'':'none');
+    });
+    $$('.subtab').forEach(b=>b.classList.toggle('active', b.dataset.sub===name));
+    if(name==='evidence') renderEvidence();
+    if(name==='goals') renderGoals();
+  }
+  function showPanel(name){
+    $$('.panel').forEach(p=>p.classList.toggle('active', p.id===name));
+    $$('.tab').forEach(b=>b.classList.toggle('active', b.dataset.panel===name));
+    window.scrollTo({top:0,behavior:'smooth'});
+    notifyParentScroll();
+  }
+
+  $$('.tab').forEach(b=>b.addEventListener('click',()=>showPanel(b.dataset.panel)));
+  $$('.subtab').forEach(b=>b.addEventListener('click',()=>showSub(b.dataset.sub)));
+
+  $$('[data-jump]').forEach(b=>b.addEventListener('click',()=>{
+    const dest = b.dataset.jump;
+    if(dest==='sim'){ showPanel('sim'); return; }
+    showSub(dest);
+    if(b.dataset.filter){ activeFilter = b.dataset.filter; $$('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter===activeFilter)); renderEvidence(); }
+  }));
+
+  $$('.filter').forEach(b=>b.addEventListener('click',()=>{
+    activeFilter = b.dataset.filter;
+    $$('.filter').forEach(x=>x.classList.toggle('active',x===b));
+    renderEvidence();
+  }));
+
+  $('#addForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const rec = {
+      date: $('#fDate').value || today(),
+      setting: $('#fSetting').value,
+      domain: $('#fDomain').value,
+      title: $('#fTitle').value.trim(),
+      fact: $('#fFact').value.trim(),
+      interp: $('#fInterp').value.trim(),
+      next: $('#fNext').value.trim()
+    };
+    if(!rec.title || !rec.fact){ toast('请至少填写标题和事实描述'); return; }
+    records.push(rec); saveRecords(); renderAll();
+    this.reset(); $('#fDate').value = today();
+    toast('已保存到本机档案');
+    showSub('evidence');
+  });
+
+  function toast(msg){
+    if(EMBED){ parent.postMessage({type:'archive-toast', project:'9', message:msg}, '*'); return; }
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._timer); t._timer = setTimeout(()=>t.classList.remove('show'), 2200);
+  }
+
+  $('#printBtn').addEventListener('click',()=>window.print());
+  $('#downloadBtn').addEventListener('click',()=>{
+    const data = {child:{name:'朵朵',age:'3岁',setting:'幼儿园→中班',id:'LE-2026-01'}, records};
+    const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json;charset=utf-8'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '朵朵社区小主人_数字档案.json'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 1200);
+    toast('档案 JSON 已导出');
+  });
+
+  // ---------- simulation ----------
+  const scenes = [
+    {
+      title:'场景1｜资源与路线',
+      situation:'中班准备开展“社区小主人”半日活动。教师手里有社区花园、垃圾分类点、社区服务站的名单，但还没核实人数上限、预约、路线和安全条件。你如何选点？',
+      choices:[
+        {label:'只选最近的花园，省时间，其他资源下次再说。', effects:{safety:-5,part:-10,trust:-10}, score:0, feedback:'只选一个点看似省事，但活动目标窄、儿童任务单一；未核实人数上限、路线和安全条件，现场容易出现接待不了或活动点关闭的情况。'},
+        {label:'选3个活动点，但先不定路线和人员分工，到现场再调整。', effects:{safety:5,part:-10,trust:-5}, score:1, feedback:'活动点数量不等于参与质量。没有路线、配比和替代方案，现场调整会挤压儿童活动时间，也会让家长和社区不知道自己要做什么。'},
+        {label:'选2—3个已核实的资源，确定路线、人员配比、集合点和替代活动点，再设计儿童任务。', effects:{safety:12,part:10,trust:10}, score:2, feedback:'先核实资源与使用条件，再按儿童经验设计任务；路线、配比、集合点和替代方案让活动可控，三方也知道自己做什么。'}
+      ]
+    },
+    {
+      title:'场景2｜活动点参与',
+      situation:'到了社区服务站门口，朵朵停住，说“不想进去”，抓住教师衣角。家长志愿者不知道怎么引导，社区讲解员在门口等候。你如何处理？',
+      choices:[
+        {label:'必须进去，其他小朋友都进去了，不能特殊。', effects:{safety:-15,part:-5,trust:-5}, score:0, feedback:'强迫进入会让儿童把社区活动与压力联系起来；参与不等于服从，先了解原因、给过渡和选择，才能保护参与意愿。'},
+        {label:'让朵朵在门口等，其他幼儿进去参观。', effects:{safety:-10,part:5,trust:0}, score:1, feedback:'暂时回避冲突，但朵朵失去了本次社区参与经验；如果只是等待，下一次仍可能重复同样的情况。'},
+        {label:'蹲下询问原因，给“门口采访”和“进去看看”两个选择；家长志愿者陪同，记录她的选择。', effects:{safety:12,part:8,trust:8}, score:2, feedback:'给儿童选择权和过渡方式，既保留参与，也不强迫；记录原因和选择，能为下一次活动提供依据。'}
+      ]
+    },
+    {
+      title:'场景3｜突发调整',
+      situation:'活动当天，社区花园因浇水临时关闭，社区讲解员也临时更换，队伍在路口有些拥挤。你如何调整？',
+      choices:[
+        {label:'取消活动，带幼儿回园，安全第一。', effects:{safety:-10,part:5,trust:-8}, score:0, feedback:'取消能规避眼前风险，但会让儿童失去参与机会，也没有检验替代方案；安全预案不是只有“取消”一个选项。'},
+        {label:'在路口原地等待，等花园浇完水再进去。', effects:{safety:-5,part:-5,trust:-5}, score:1, feedback:'原地等待会让人流聚集、儿童疲劳，也会压缩后续活动时间；需要先转移到安全区域，再决定替代方案。'},
+        {label:'先转到安全区域清点人数，启用替代活动点，调整路线并告知家长和社区；保留花园观察任务改为回园延伸。', effects:{safety:10,part:12,trust:10}, score:2, feedback:'先保证安全与清点，再用替代活动点保持儿童参与；及时告知三方并保留后续延伸，体现现场调整与协同。'}
+      ]
+    }
+];
+
+  const knowledge = [
+    '资源核实要问清服务内容、对象、人数、费用、预约、接待时间和联系人，并评估路线与安全。',
+    '每个活动点给儿童一个具体任务，让儿童观察、提问、动手和表达，而不是跟着走。',
+    '突发调整先保安全，再降规模或换点位，保持儿童参与，事后记录并反馈三方。',
+  ];
+
+  let sim = {index:0, safety:60, part:60, trust:60, score:0, choices:[], firstScores:[null,null,null], attempts:[0,0,0], sceneStart:null};
+  function clamp(n){ return Math.max(0, Math.min(100, n)); }
+  function renderMeters(){
+    $('#mSafety').textContent = sim.safety; $('#mPart').textContent = sim.part; $('#mTrust').textContent = sim.trust;
+    $('#bSafety').style.width = sim.safety + '%'; $('#bPart').style.width = sim.part + '%'; $('#bTrust').style.width = sim.trust + '%';
+  }
+  function startSim(){
+    sim = {index:0, safety:60, part:60, trust:60, score:0, choices:[], firstScores:[null,null,null], attempts:[0,0,0], sceneStart:null};
+    $('#simIntro').style.display='none'; $('#simStage').style.display=''; $('#summary').classList.remove('show'); $('#feedback').classList.remove('show');
+    renderScene();
+    notifyParentScroll();
+  }
+  function renderScene(){
+    const s = scenes[sim.index];
+    $('#simProgress').style.width = ((sim.index+1)/scenes.length*100)+'%';
+    $('#stageNo').textContent = (sim.index+1)+' / '+scenes.length;
+    $('#sceneTitle').textContent = s.title; $('#sceneSituation').textContent = s.situation;
+    $('#choices').innerHTML = s.choices.map((c,i)=>`<button class="choice" type="button" data-choice="${i}">${String.fromCharCode(65+i)}．${esc(c.label)}</button>`).join('');
+    $$('#choices .choice').forEach(b=>b.addEventListener('click',()=>choose(parseInt(b.dataset.choice,10))));
+    $('#feedback').classList.remove('show'); $('#feedback').dataset.ready='0';
+    $('#retryBtn').style.display='none'; $('#nextBtn').textContent='继续';
+    sim.sceneStart = {safety:sim.safety, part:sim.part, trust:sim.trust, score:sim.score, choiceCount:sim.choices.length};
+    renderMeters();
+  }
+  function choose(i){
+    const s = scenes[sim.index], c = s.choices[i];
+    if(sim.firstScores[sim.index]===null) sim.firstScores[sim.index]=c.score;
+    sim.attempts[sim.index] += 1;
+    sim.safety = clamp(sim.safety + (c.effects.safety||0));
+    sim.part = clamp(sim.part + (c.effects.part||0));
+    sim.trust = clamp(sim.trust + (c.effects.trust||0));
+    sim.score += c.score; sim.choices.push({scene:s.title, choice:c.label, score:c.score});
+    renderMeters();
+    $$('#choices .choice').forEach(b=>b.disabled=true);
+    const best = c.score===2;
+    $('#fbText').innerHTML = `<b>${best?'较稳妥的选择':c.score===1?'可以理解，但需要调整':'需要重新考虑'}</b><br>${esc(c.feedback)}<br><br><b>知识点：</b>${knowledge[sim.index]}${best?'':'<br><br><b>提示：</b>你可以回到本场景重试，也可以保留本次判断继续；两种结果都会被记录。'}`;
+    $('#feedback').classList.add('show'); $('#feedback').dataset.ready='1'; $('#feedback').dataset.best=best?'1':'0';
+    $('#retryBtn').style.display = best?'none':'inline-block';
+    $('#nextBtn').textContent = best?'继续':'保留本次判断，继续';
+  }
+
+  $('#retryBtn').addEventListener('click',()=>{
+    if(!sim.sceneStart || $('#feedback').dataset.best==='1') return;
+    const snap = sim.sceneStart;
+    sim.safety=snap.safety; sim.part=snap.part; sim.trust=snap.trust; sim.score=snap.score;
+    while(sim.choices.length>snap.choiceCount) sim.choices.pop();
+    $('#feedback').classList.remove('show'); $('#feedback').dataset.ready='0'; $('#feedback').dataset.best='0';
+    $('#retryBtn').style.display='none'; $('#nextBtn').textContent='继续';
+    $$('#choices .choice').forEach(b=>b.disabled=false);
+    renderMeters();
+  });
+  $('#nextBtn').addEventListener('click',()=>{
+    if($('#feedback').dataset.ready!=='1') return;
+    if(sim.index < scenes.length-1){ sim.index++; renderScene(); }
+    else showSummary();
+  });
+  function showSummary(){
+    $('#simProgress').style.width='100%'; $('#stageNo').textContent='3 / 3';
+    $('#sceneTitle').textContent='仿真完成'; $('#sceneSituation').textContent='你已经完成资源与路线、活动点参与、突发调整三个场景。请查看状态变化，并把本次支持记录写回档案。';
+    $('#choices').innerHTML=''; $('#feedback').classList.remove('show');
+    $('#summary').classList.add('show');
+    const total = sim.score; $('#finalScore').textContent = total + ' / 6';
+    const firstTotal = sim.firstScores.reduce((a,b)=>a+(b||0),0);
+    const attempts = sim.attempts.reduce((a,b)=>a+b,0);
+    const level = total>=5?'稳健':total>=3?'基本可行':'需要调整';
+    $('#summaryText').textContent = `首次判断 ${firstTotal}/6；最终选择 ${total}/6；共尝试 ${attempts} 次。本次判断总体${level}。儿童参与 ${sim.safety}，现场安全 ${sim.part}，三方协同 ${sim.trust}。分数不是目的，重点是看选择是否保持了儿童参与、现场安全和三方协同。`;
+    const rows = [
+      ['儿童参与', '是否有真实任务、选择权和同伴合作', sim.safety>=65?'较稳':sim.safety>=45?'需观察':'偏弱'],
+      ['现场安全', '是否有配比、路线、集合点和应急', sim.part>=65?'较稳':sim.part>=45?'需调整':'偏弱'],
+      ['三方协同', '教师、家长、社区角色是否清楚', sim.trust>=65?'较稳':sim.trust>=45?'需沟通':'偏弱']
+    ];
+    $('#rubricBody').innerHTML = rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+  }
+  $('#startSim').addEventListener('click',startSim);
+  $('#restartSim').addEventListener('click',startSim);
+  $('#writeArchive').addEventListener('click',()=>{
+    const chosen = sim.choices.map(c=>`${c.scene}：${c.choice}`).join('；');
+    const firstTotal = sim.firstScores.reduce((a,b)=>a+(b||0),0);
+    const attempts = sim.attempts.reduce((a,b)=>a+b,0);
+    records.push({
+      date: today(), setting:'社区（仿真）', domain:'资源/参与/安全/协同', title:'社区小主人活动支持记录',
+      fact:`完成资源与路线、活动点参与、突发调整三个场景的决策；本次状态：儿童参与${sim.safety}、现场安全${sim.part}、三方协同${sim.trust}。`,
+      interp:`首次判断${firstTotal}/6，最终选择${sim.score}/6，共尝试${attempts}次。本次选择：${chosen}。仿真结果用于课堂反思，不作为真实儿童评估结论。`,
+      next:'按活动方案实施，记录儿童参与、现场安全与三方协同；活动后与家长、社区复盘并调整。'
+    });
+    saveRecords(); renderAll(); showPanel('archive'); showSub('evidence'); toast('活动支持记录已写入档案');
+  });
+
+  // init
+  $('#fDate').value = today();
+  renderAll();
+  const params = new URLSearchParams(location.search);
+  if(EMBED){
+    const reportHeight = () => {
+      const h = Math.ceil(document.body.scrollHeight + 2);
+      parent.postMessage({type:'archive-height', project:'9', height:h}, '*');
+    };
+    let heightTimer = null;
+    const scheduleHeight = () => { clearTimeout(heightTimer); heightTimer = setTimeout(reportHeight, 80); };
+    if('ResizeObserver' in window){ new ResizeObserver(scheduleHeight).observe(document.body); }
+    window.addEventListener('load', scheduleHeight);
+    setTimeout(scheduleHeight, 120);
+    window.addEventListener('message', (e) => {
+      const d = e.data || {};
+      if(d.type === 'select-panel' && (d.panel === 'archive' || d.panel === 'sim')){
+        showPanel(d.panel);
+        scheduleHeight();
+      }
+    });
+    setTimeout(scheduleHeight, 360);
+  }
+  if(params.get('view')==='sim') showPanel('sim');
+  if(params.get('start')==='1'){ showPanel('sim'); startSim(); }
+})();
+</script>
+</body>
+</html>

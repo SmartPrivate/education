@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目7—9 综合网页｜0-6岁儿童家园社共育</title>
+<style>
+:root{--navy:#082B4E;--navy2:#0B3B66;--blue:#1F7BD6;--blue2:#0B5CAB;--ink:#17324D;--muted:#6B8199;--line:#DCEAF6;--bg:#EAF2F9}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;overflow:hidden}
+.rail{width:276px;flex:none;height:100vh;padding:22px 18px 18px;display:flex;flex-direction:column;gap:16px;overflow:auto;background:linear-gradient(180deg,#082B4E 0%,#0B3B66 56%,#082B4E 100%);color:#fff}
+.rail-brand{display:flex;align-items:center;gap:11px;padding-bottom:2px}
+.rail-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#2B8BE8,#0B5CAB);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;letter-spacing:.03em;box-shadow:0 8px 18px rgba(0,0,0,.22)}
+.rail-brand strong{display:block;font-size:15px;line-height:1.35}
+.rail-brand small{display:block;margin-top:2px;color:rgba(255,255,255,.62);font-size:10.5px;line-height:1.45}
+.rail-kicker{font-size:10.5px;letter-spacing:.15em;color:rgba(255,255,255,.5);margin:2px 2px -3px}
+.project-list{display:flex;flex-direction:column;gap:8px}
+.project{display:flex;align-items:flex-start;gap:11px;width:100%;padding:12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.06);color:#fff;text-align:left;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.project:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);transform:translateX(2px)}
+.project.active{background:#fff;border-color:#fff;color:var(--navy);box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.pnum{flex:none;display:flex;align-items:center;justify-content:center;width:33px;height:33px;border-radius:9px;background:rgba(255,255,255,.14);font-size:11px;font-weight:800;letter-spacing:.04em}
+.project.active .pnum{background:linear-gradient(145deg,#1F7BD6,#0B5CAB);color:#fff}
+.pbody{min-width:0;padding-top:1px}
+.pbody b{display:block;font-size:13.5px;line-height:1.45}
+.pbody small{display:block;margin-top:3px;color:rgba(255,255,255,.62);font-size:10.5px;line-height:1.5}
+.project.active .pbody small{color:#5B7188}
+.section-list{display:flex;flex-direction:column;gap:2px}
+.section-list button{border:0;background:transparent;color:rgba(255,255,255,.7);text-align:left;padding:7px 9px;border-radius:7px;font-size:12px;cursor:pointer}
+.section-list button:hover{background:rgba(255,255,255,.1);color:#fff}
+.rail-note{margin-top:auto;padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(255,255,255,.055);font-size:11px;line-height:1.7;color:rgba(255,255,255,.62)}
+.rail-note b{color:#fff}
+.stage{position:relative;flex:1;min-width:0;height:100vh;background:#DCE9F5}
+#projectFrame{display:block;width:100%;height:100%;border:0;background:#fff}
+.loading{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(234,242,249,.94);color:#376A98;font-size:13px;letter-spacing:.03em;transition:opacity .25s ease}
+.loading.hidden{opacity:0;pointer-events:none}
+@media(max-width:860px){
+  body{flex-direction:column;overflow:auto}
+  .rail{width:100%;height:auto;padding:12px;gap:10px;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .rail-brand{width:100%;padding:0}
+  .rail-mark{width:34px;height:34px;border-radius:10px;font-size:11px}
+  .rail-brand strong{font-size:13.5px}
+  .rail-brand small{font-size:10px}
+  .rail-kicker,.section-list,.rail-note{display:none}
+  .project-list{flex-direction:row;width:100%;gap:7px;padding-bottom:2px}
+  .project{min-width:0;flex:1;padding:8px 7px;gap:7px;align-items:center}
+  .project:hover{transform:none}
+  .pnum{width:26px;height:26px;font-size:10px}
+  .pbody b{font-size:11.5px;line-height:1.3}
+  .pbody small{display:none}
+  .stage{height:calc(100vh - 126px);min-height:520px}
+}
+</style>
+</head>
+<body>
+<aside class="rail">
+  <div class="rail-brand">
+    <div class="rail-mark">0–6</div>
+    <div><strong>家园社共育 · 项目7—9</strong><small>《0-6岁儿童家园社共育：理论与实务》数字教材</small></div>
+  </div>
+
+  <div class="rail-kicker">项目切换</div>
+  <nav class="project-list" aria-label="项目切换">
+    <button class="project active" type="button" data-project="7" data-src="项目7样章_0-3岁家园社共育_网页版.html">
+      <span class="pnum">07</span>
+      <span class="pbody"><b>0–3岁儿童家园社共育</b><small>乐乐入托适应 · 5个任务</small></span>
+    </button>
+    <button class="project" type="button" data-project="8" data-src="项目8样章_托幼衔接_网页版.html">
+      <span class="pnum">08</span>
+      <span class="pbody"><b>托幼衔接与适应支持</b><small>乐乐托班→小班 · 5个任务</small></span>
+    </button>
+    <button class="project" type="button" data-project="9" data-src="项目9样章_3-6岁家园社共育_网页版.html">
+      <span class="pnum">09</span>
+      <span class="pbody"><b>3–6岁儿童家园社共育</b><small>朵朵社区小主人 · 5个任务</small></span>
+    </button>
+  </nav>
+
+  <div class="rail-kicker">快速定位</div>
+  <nav class="section-list" aria-label="当前项目快速定位">
+    <button type="button" data-section="daoxue">项目导学</button>
+    <button type="button" data-section="tasks">任务实施</button>
+    <button type="button" data-section="digital-practice">数字档案与情境仿真</button>
+    <button type="button" data-section="pingjia">项目评价</button>
+    <button type="button" data-section="zuoye">项目作业</button>
+  </nav>
+
+  <div class="rail-note">
+    <b>一个页面完成三个项目。</b><br>
+    数字档案与情境仿真已嵌入各项目任务之后；左侧切换项目，档案记录保存在本机浏览器。
+  </div>
+</aside>
+
+<main class="stage">
+  <div class="loading" id="loading">正在载入项目内容…</div>
+  <iframe id="projectFrame" src="项目7样章_0-3岁家园社共育_网页版.html" title="项目7—9 综合内容"></iframe>
+</main>
+
+<script>
+(function(){
+  const frame = document.getElementById('projectFrame');
+  const loading = document.getElementById('loading');
+  const projects = Array.from(document.querySelectorAll('.project'));
+  const sectionButtons = Array.from(document.querySelectorAll('[data-section]'));
+  let current = '7';
+
+  function remember(id){
+    try{ localStorage.setItem('p789-active', id); }catch(e){}
+  }
+  function setHash(id){
+    try{ history.replaceState(null, '', '#p' + id); }catch(e){}
+  }
+  function activate(id, rememberIt){
+    const btn = projects.find(function(b){ return b.dataset.project === String(id); });
+    if(!btn) return;
+    current = String(id);
+    projects.forEach(function(b){ b.classList.toggle('active', b === btn); });
+    loading.classList.remove('hidden');
+    frame.src = btn.dataset.src;
+    if(rememberIt !== false) remember(current);
+    setHash(current);
+  }
+  frame.addEventListener('load', function(){
+    loading.classList.add('hidden');
+  });
+  projects.forEach(function(btn){
+    btn.addEventListener('click', function(){ activate(btn.dataset.project); });
+  });
+  sectionButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const id = btn.dataset.section;
+      if(location.protocol === 'file:'){
+        const active = projects.find(function(b){ return b.classList.contains('active'); });
+        if(active){
+          loading.classList.remove('hidden');
+          frame.src = active.dataset.src + '?section=' + encodeURIComponent(id);
+        }
+        return;
+      }
+      if(frame.contentWindow){
+        frame.contentWindow.postMessage({type:'scroll-to', id:id}, '*');
+      }
+    });
+  });
+
+  let initial = null;
+  const hash = (location.hash || '').match(/^#p([789])$/);
+  if(hash) initial = hash[1];
+  if(!initial){
+    try{ initial = localStorage.getItem('p789-active'); }catch(e){}
+  }
+  if(!initial || !projects.some(function(b){ return b.dataset.project === initial; })) initial = '7';
+  activate(initial, false);
+})();
+</script>
+</body>
+</html>
